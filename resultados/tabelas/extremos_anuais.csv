@@ -1,0 +1,11 @@
+codigo_ibge,ano_epi,casos_observados,semanas_observadas,semanas_com_casos,semanas_esperadas,cobertura_casos,ano_completo,casos_anuais,municipio,uf,regiao,pop2022,incidencia_anual,periodo
+3170701,2024,58718,52,52,52,1,True,58718,Varginha,MG,Sudeste,136467,43027.2520096,avaliacao_2024
+3131703,2024,41062,52,52,52,1,True,41062,Itabira,MG,Sudeste,113343,36228.0864279,avaliacao_2024
+3118304,2024,46342,52,52,52,1,True,46342,Conselheiro Lafaiete,MG,Sudeste,131621,35208.6673099,avaliacao_2024
+4208203,2024,74917,52,52,52,1,True,74917,Itajaí,SC,Sul,264054,28371.8481826,avaliacao_2024
+3541406,2023,58837,52,52,52,1,True,58837,Presidente Prudente,SP,Sudeste,225668,26072.3718028,historico
+3524402,2024,62096,52,52,52,1,True,62096,Jacareí,SP,Sudeste,240275,25843.7207367,avaliacao_2024
+4103701,2024,25472,52,52,52,1,True,25472,Cambé,PR,Sul,107208,23759.4209387,avaliacao_2024
+3549904,2024,163681,52,52,52,1,True,163681,São José dos Campos,SP,Sudeste,697054,23481.8249375,avaliacao_2024
+4209102,2024,134677,52,52,52,1,True,134677,Joinville,SC,Sul,616317,21851.9041337,avaliacao_2024
+4202404,2024,75929,52,52,52,1,True,75929,Blumenau,SC,Sul,361261,21017.7683171,avaliacao_2024

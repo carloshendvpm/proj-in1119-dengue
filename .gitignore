@@ -1,0 +1,7 @@
+.venv/
+.cache/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+Proposta_Projeto_v4.pdf
