@@ -29,6 +29,17 @@ python -m pytest -q tests/
 python -m jupyterlab analise_dengue.ipynb
 ```
 
+No Windows (PowerShell):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1   # se bloquear: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+python -m pip install -r requirements.txt
+python -m jupyterlab analise_dengue.ipynb
+```
+
+A segunda célula do notebook imprime o Python e as versões das bibliotecas; se o caminho não for o da `.venv`, troque o kernel.
+
 Para E3–E6, instale o `uv` e prepare o Python e as dependências fixadas. As etapas leem os insumos versionados e gravam as novas saídas em `reproducao/`.
 
 ```sh

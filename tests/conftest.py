@@ -14,7 +14,7 @@ import pytest
 matplotlib.use("Agg")
 
 RAIZ = Path(__file__).resolve().parents[1]
-CELULAS = json.loads((RAIZ / "analise_dengue.ipynb").read_text())["cells"]
+CELULAS = json.loads((RAIZ / "analise_dengue.ipynb").read_text(encoding="utf-8"))["cells"]
 
 nb = ModuleType("analise_dengue")
 for celula in CELULAS:
