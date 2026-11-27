@@ -10,7 +10,7 @@ A incidência anual é a soma das notificações do ano epidemiológico por 100 
 
 **Lacuna da fonte: Espírito Santo, 2021.** O InfoDengue não tem as notificações do ES em 2021: os 9 municípios do estado têm de 0 a 74 notificações no ano (Vitória: 11.291 em 2020, 14 em 2021 e 2.540 em 2022), enquanto o boletim da Sesa-ES registra 6.388 notificações só nas semanas 1 a 21. Esses 9 município-anos ficam ausentes. O histórico do ES usa os 13 anos observados, e o tratamento no modelo está em [E3](../analises/e3/metodo.md). Outras 8 quedas bruscas (anos com menos de 5% do menor ano vizinho) foram listadas no notebook, mas não foram conferidas no SINAN e ficam como estão.
 
-**Clima.** O InfoDengue troca a fonte da temperatura na semana 23 de 2023: até 2022 cada semana tem cerca de 70 valores distintos entre os municípios, e depois quase um por município. Por isso a temperatura histórica usa 2010–2022, e a anomalia de 2024 prevista na proposta, que compararia duas fontes, não é usada. Em 2010–2022, 301 municípios têm temperatura em pelo menos 90% das semanas; eles compartilham só 62 séries distintas (estações). A série tem uma queda de cerca de 2 °C em 2016–2019 e 24% de faltantes em 2017, mas a ordem dos municípios se mantém entre os períodos (Spearman de 0,95 a 0,97; [tabela](../resultados/tabelas/clima_qualidade.csv)).
+**Clima.** O InfoDengue troca a fonte da temperatura na semana 23 de 2023: até 2022 cada semana tem cerca de 70 valores distintos entre os municípios, e depois quase um por município. Por isso a temperatura histórica usa 2010–2022, e a anomalia de 2024 prevista na proposta, que compararia duas fontes, não é usada. Em 2010–2022, 301 municípios têm temperatura em pelo menos 90% das semanas; eles compartilham só 62 séries distintas (estações). A série tem uma queda de cerca de 2 °C em 2016–2019 e 24% de faltantes em 2017, mas a ordem dos municípios se mantém entre os períodos (Spearman global de 0,95 a 0,97; dentro das regiões cai a 0,67 no Centro-Oeste e no Sul; [tabela](../resultados/tabelas/clima_qualidade.csv)).
 
 ## Validação temporal e previsão de 2024
 
@@ -55,7 +55,7 @@ Os níveis de transmissão usam a mediana anual de 2010 a 2023 por 100 mil habit
 
 ![H2](../resultados/figuras/15_h2_regioes.png)
 
-**H2.** O excesso difere entre regiões. O Sul tem o maior excesso (δ de Cliff Sul × demais = 0,401 [0,221; 0,617]), seguido do Sudeste; a diferença entre os dois não é clara (δ = −0,181 [−0,449; 0,046]). Com a UF como unidade, a diferença se mantém (p = 0,027 por permutação; p assintótico 0,041), e a ordem pela mediana das médias por UF é Sul > Sudeste > Centro-Oeste > Nordeste > Norte.
+**H2.** O excesso difere entre regiões. O Sul tem o maior excesso (δ de Cliff Sul × demais = 0,401 [0,221; 0,617]), seguido do Sudeste; a diferença entre os dois não é clara (δ = −0,181 [−0,450; 0,046]). Com a UF como unidade, a diferença se mantém (p = 0,027 por permutação; p assintótico 0,041), e a ordem pela mediana das médias por UF é Sul > Sudeste > Centro-Oeste > Nordeste > Norte.
 
 ![H3](../resultados/figuras/16_h3_transmissao.png)
 
@@ -63,22 +63,22 @@ Os níveis de transmissão usam a mediana anual de 2010 a 2023 por 100 mil habit
 
 ![H4](../resultados/figuras/17_h4_clima_populacao.png)
 
-**H4.** Municípios mais frios tiveram excesso maior; o tamanho do município não se associa ao excesso. Duas ressalvas limitam a leitura da temperatura. Dentro das regiões o sinal não se repete: é negativo no Sudeste (ρ = −0,22) e no Sul (−0,35), próximo de zero no Centro-Oeste e no Nordeste, e positivo no Norte (+0,72). A correlação global acompanha, em boa parte, o gradiente Norte–Sul, que também separa as regiões em H2. E os 301 municípios usam só 62 séries de temperatura, de modo que a amostra efetiva é menor. Por médias de UF a associação se mantém (p = 0,030).
+**H4.** Municípios mais frios tiveram excesso maior; o tamanho do município não se associa ao excesso. Duas ressalvas limitam a leitura da temperatura. Dentro das regiões o sinal não se repete: é negativo no Sudeste (ρ = −0,22) e no Sul (−0,35), próximo de zero no Centro-Oeste e no Nordeste, e positivo no Norte (+0,72). A correlação global acompanha, em boa parte, o gradiente Norte–Sul, que também separa as regiões em H2. E os 301 municípios usam só 62 séries de temperatura, de modo que a amostra efetiva é menor. Por médias de UF a associação se mantém (ρ = −0,426, p = 0,030, 26 UFs). Nesse teste, o excesso médio de cada UF usa todos os seus municípios (os mesmos de H2) e a temperatura média usa só os que têm clima, por isso a tabela de decisões mostra n = 317 nessa linha; usando os mesmos 301 municípios nos dois lados, o resultado muda pouco (ρ = −0,425, p = 0,030).
 
 **H5.** 2024 foi o maior ano da série em 85,5% dos municípios do Sul e em 26,6% dos do Nordeste ([figura 12](../resultados/figuras/12_recorde_regiao.png)).
 
 ## Sensibilidade
 
-A análise repetiu os efeitos com a mediana histórica e o gradient boosting como referência, com o excesso dividido pelo erro típico de 2019 a 2023, com tercis históricos, com o segundo maior ano como limiar de recorde e com a temperatura de 2010–2015 e de 2016–2019. A [matriz](../analises/e6/matriz.csv) e as [comparações](../analises/e6/comparacoes.csv) registram cada cenário.
+A análise repetiu os efeitos com a mediana histórica e o gradient boosting como referência, com o excesso dividido pelo erro típico de 2019 a 2023, com tercis históricos, com o segundo maior ano como limiar de recorde e com a temperatura de 2010–2015 e de 2016–2019. A [matriz](../analises/e6/matriz.csv) e as [comparações](../analises/e6/comparacoes.csv) registram cada cenário. Nos cenários de temperatura (10 e 11), a matriz mostra o efeito da população, que não muda por construção; os números da temperatura estão em `comparacoes.csv` (`H4_rho_temp`) e na figura 18.
 
 ![Robustez](../resultados/figuras/18_robustez.png)
 
-- As direções se mantêm em todos os cenários: Sul acima das demais regiões (H2), baixa acima de alta (H3), temperatura negativa (H4).
+- As direções dos efeitos não nulos se mantêm em todos os cenários: Sul acima das demais regiões (H2), baixa acima de alta (H3), temperatura negativa (H4). O efeito da população em H4 oscila em torno de zero (de −0,06 a +0,08).
 - A magnitude é sensível à referência. Por isso H2, H3 e o efeito da população em H4 aparecem como "sensíveis" na matriz, que marca diferenças acima de ±0,10.
 - O efeito da temperatura é estável em quatro de cinco cenários, inclusive antes da queda de 2016–2019 (ρ = −0,44) e durante ela (−0,45). Fica maior só com a mediana histórica (−0,66).
 - H5 é estável com o segundo maior ano (V = 0,532).
 
-Efeito da lacuna do ES nos resultados. As duas primeiras colunas vêm de uma reanálise com o mesmo código de E3–E5 (fora do repositório); a versão anterior desta análise usava o ES 2021 como dado real, e a imputação por interpolação é a alternativa à regra adotada.
+Efeito da lacuna do ES nos resultados. As duas primeiras colunas vêm de uma reanálise feita antes da versão final do código (fora do repositório; a interpolação ainda mantinha o ES 2021 como alvo de treino, ao contrário da regra adotada); a versão anterior desta análise usava o ES 2021 como dado real, e a imputação por interpolação é a alternativa à regra adotada.
 
 | Medida (Ridge) | Lacuna como dado (versão anterior) | Interpolação 2020–2022 | Regra adotada |
 | --- | ---: | ---: | ---: |
@@ -107,6 +107,14 @@ A lacuna inflava o excesso do ES, o que favorecia o Sudeste em H2 e enfraquecia 
 - família principal de Holm com os cinco testes de H2 a H5, em vez de Holm só dentro de H4;
 - Ridge com penalidade α = 10 e UF como variáveis indicadoras;
 - 835 semanas em vez das 879 citadas na proposta.
+
+## Errata
+
+A [especificação de E3](../analises/e3/metodo.md) tem dois trechos desatualizados, que não foram corrigidos no arquivo porque ele entra no hash de configuração de E3 e alterá-lo exigiria refazer E3–E6:
+- ela diz que o critério de seleção usa "1.595 pares município-ano de cada candidato"; o número correto é **1.586**, porque os 9 pares do ES 2021 ficam fora da avaliação (310 pares em 2021, 319 nos demais anos), como mostra `selecao.json` (`pares_por_candidato`);
+- ela diz que a regra de imputação do ES foi escolhida "depois de comparar alternativas no piloto"; foi escolhida na **reanálise posterior à primeira execução** da Parte 2, depois de ver os resultados, como declarado em "Desvios da proposta".
+
+Dois textos descritivos em arquivos congelados também ficaram como estavam: o critério de H4 em `analises/e6/conclusoes.csv` não cita o efeito da temperatura (`H4_rho_temp`), e `analises/e5/congelamento.json` fala em "cinco anos" de erro típico, enquanto o ES tem quatro (`analises/e6/congelamento.json` diz isso corretamente).
 
 ## Limitações
 

@@ -60,6 +60,7 @@ def salvar(fig, saida, nome, titulo, nota=None):
 
 
 def ler():
+    np.random.seed(221119)  # o jitter dos pontos (stripplot) usa o gerador global: PNGs iguais a cada execução
     d = {"tabela": pd.read_csv(A / "e4/tabela_2024.csv", dtype={"codigo_ibge": str}),
          "validacao": pd.read_csv(A / "e3/validacao_temporal.csv", dtype={"codigo_ibge": str}),
          "base": pd.read_csv(A / "e6/cenarios/0.csv", dtype={"codigo_ibge": str}),
@@ -134,7 +135,8 @@ def fig16(d, saida):
     fora = [r for r in REGIOES if r not in elegiveis]
     fig, eixos = plt.subplots(1, 2, figsize=(12, 4.6), gridspec_kw={"width_ratios": [1, 1.6]})
     ordem = [NOMES_NIVEIS[n] for n in NIVEIS]
-    sns.boxplot(data=t, x="nivel", y="excesso", order=ordem, ax=eixos[0], palette=CORES_NIVEIS, showfliers=False)
+    sns.boxplot(data=t, x="nivel", y="excesso", order=ordem, hue="nivel", legend=False, ax=eixos[0],
+                palette=CORES_NIVEIS, showfliers=False)
     sns.stripplot(data=t, x="nivel", y="excesso", order=ordem, ax=eixos[0], color="#333333", size=2.5, alpha=0.4)
     eixos[0].set(title="Todos os municípios", xlabel="Transmissão histórica", ylabel="Excesso (log)")
     sub = t[t.regiao.isin(elegiveis) & t.nivel_historico.isin(["baixa", "alta"])]
@@ -142,7 +144,7 @@ def fig16(d, saida):
     sns.boxplot(data=sub, x="regiao", y="excesso", hue="nivel", order=elegiveis, hue_order=["baixa", "alta"],
                 palette=cores, ax=eixos[1], showfliers=False)
     sns.stripplot(data=sub, x="regiao", y="excesso", hue="nivel", order=elegiveis, hue_order=["baixa", "alta"],
-                  dodge=True, color="#333333", size=2.5, alpha=0.4, ax=eixos[1], legend=False)
+                  dodge=True, palette=["#333333", "#333333"], size=2.5, alpha=0.4, ax=eixos[1], legend=False)
     eixos[1].set(title="Baixa × alta dentro de cada região", xlabel="Região", ylabel="")
     eixos[1].legend(title="Transmissão")
     v = d["decisoes"].loc["H3_delta_V"]
@@ -197,7 +199,7 @@ def fig18(d, saida):
     eixos[1, 2].axis("off")
     eixos[1, 2].text(0, 0.6, "Ponto: estimativa; barra: IC de 95%\n(bootstrap por UF). Laranja: base.\n\n"
                      "H3 não tem IC: Norte e Sul têm\napenas 2 UFs em um dos lados.\n\n"
-                     "As direções se mantêm em todos os\ncenários; a magnitude varia.", va="top", fontsize=9)
+                     "As direções dos efeitos não nulos se\nmantêm em todos os cenários (a população\noscila em torno de zero); a magnitude varia.", va="top", fontsize=9)
     salvar(fig, saida, "18_robustez", "Robustez: efeitos principais por cenário (E6)")
 
 

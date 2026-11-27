@@ -2,7 +2,7 @@
 
 Projeto da disciplina IN1119, Estatística Experimental do CIn/UFPE. A análise compara a incidência notificada em 2024 com a previsão baseada no histórico de cada município, entre os 319 municípios com pelo menos 100 mil habitantes no Censo 2022.
 
-**310 municípios** superaram a previsão do Ridge e **202** registraram incidência acima do próprio máximo de 2010 a 2023. O excesso foi maior no Sul e no Sudeste, nos municípios onde a dengue era historicamente rara e nos mais frios; o tamanho do município não se associou ao excesso. As direções se mantêm em todos os cenários de sensibilidade; a magnitude depende da referência usada.
+**310 municípios** superaram a previsão do Ridge e **202** registraram incidência acima do próprio máximo de 2010 a 2023. O excesso foi maior no Sul e no Sudeste, nos municípios onde a dengue era historicamente rara e nos mais frios; o tamanho do município não se associou ao excesso. As direções dos efeitos não nulos se mantêm em todos os cenários de sensibilidade; a magnitude depende da referência usada.
 
 ## Materiais
 
@@ -53,7 +53,7 @@ for etapa in e3 e4 e5 e6; do
 done
 ```
 
-Para conferir tudo sem gerar arquivos novos (cada `conferir.py` recalcula as saídas e reexecuta a etapa numa pasta temporária):
+Para conferir tudo (cada `conferir.py` recalcula as saídas e reexecuta a etapa numa pasta temporária, sem alterar os arquivos versionados):
 
 ```sh
 for etapa in e3 e4 e5 e6; do
@@ -61,5 +61,10 @@ for etapa in e3 e4 e5 e6; do
     bash "analises/$etapa/rodar.sh" "$(basename "$script")" || exit 1
   done
 done
-python analises/figuras.py   # figuras 13–18; os PDFs para os slides vão para resultados/figuras/pdf/
+```
+
+Para gerar de novo as figuras 13–18 (com a `.venv` ativada; os PDFs para os slides vão para `resultados/figuras/pdf/`):
+
+```sh
+python analises/figuras.py
 ```
