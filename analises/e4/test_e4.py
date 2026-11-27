@@ -1,4 +1,6 @@
 """Testa casos limítrofes pelos mesmos caminhos usados na execução real."""
+import csv
+import io
 import math
 import unittest
 
@@ -6,6 +8,7 @@ import numpy as np
 from threadpoolctl import threadpool_limits
 
 from e4 import FIELDS, assemble, checks_after_join, fit_approved, forecast_2024, strict_record
+import e3  # caminho inserido por e4
 
 
 class TestE4(unittest.TestCase):
@@ -31,6 +34,21 @@ class TestE4(unittest.TestCase):
         for codes, observed in ((["a"], {}), (["a", "a"], {"a": ()}), (["a"], {"a": (), "b": ()})):
             with self.assertRaisesRegex(ValueError, "Chave observada"):
                 assemble(codes, [], observed, {}, {}, "config", "exec")
+
+    def test_painel_real_coincide_com_a_parte_1(self):
+        """Histórico de 2024 com a lacuna do ES: 13 anos observados, como no notebook da Parte 1."""
+        codes, geo, history, _, _ = e3.load_panel()
+        with threadpool_limits(limits=1):
+            bundle, _ = forecast_2024(history, geo)
+        self.assertEqual(len(bundle["rotulos"]), 319 * 11 - 9)
+        raw = e3.git("show", f"{e3.REV}:dados/processed/municipios_caracteristicas.csv").decode("utf-8")
+        parte1 = {r["codigo_ibge"]: r for r in csv.DictReader(io.StringIO(raw))}
+        self.assertEqual([e3.level(m) for m in bundle["mediana_bruta"]],
+                         [parte1[c]["nivel_transmissao"] for c in codes])
+        np.testing.assert_allclose(bundle["mediana_bruta"], [float(parte1[c]["inc_hist_mediana"]) for c in codes],
+                                   rtol=1e-9)
+        np.testing.assert_allclose(bundle["maximo_bruto"], [float(parte1[c]["inc_hist_max"]) for c in codes],
+                                   rtol=1e-9)
 
     def test_perturbacao_com_modelos_ajustados(self):
         rng = np.random.default_rng(221119)

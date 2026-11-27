@@ -58,6 +58,32 @@ def main():
     assert close(results["H3_delta_V"]["p_referencia"],math.erfc(abs(num/math.sqrt(var))/math.sqrt(2)))
     rho,p=stats.spearmanr(pop,x)
     assert close(results["H4_rho"]["efeito"],rho) and close(results["H4_rho"]["p_referencia"],p)
+    # Acréscimos da revisão: H3 unilateral, Welch, H4 com temperatura e confirmação por UF.
+    lows=[float(r["excesso_log_ridge"]) for r in base if r["nivel_historico"]=="baixa"]
+    highs=[float(r["excesso_log_ridge"]) for r in base if r["nivel_historico"]=="alta"]
+    one_sided=stats.mannwhitneyu(lows,highs,alternative="greater",method="asymptotic",use_continuity=False)
+    assert close(results["H3_delta_global"]["p_referencia"],one_sided.pvalue)
+    levels=[[float(r["excesso_log_ridge"]) for r in base if r["nivel_historico"]==v] for v in ("baixa","media","alta")]
+    for key,groups in (("H2_welch",regional),("H3_welch",levels)):
+        welch=stats.f_oneway(*groups,equal_var=False)
+        assert close(results[key]["estatistica"],welch.statistic) and close(results[key]["p_referencia"],welch.pvalue)
+    raw=subprocess.run(config["clima_git"]["comando"],cwd=ROOT,capture_output=True,check=True).stdout
+    climate={r["codigo_ibge"]:r for r in csv.DictReader(raw.decode("utf-8").splitlines())}
+    paired=[(float(climate[r["codigo_ibge"]]["temp_hist"]),float(r["excesso_log_ridge"])) for r in base
+            if climate[r["codigo_ibge"]]["clima_suficiente"]=="True"]
+    rho,p=stats.spearmanr(*zip(*paired))
+    assert len(paired)==int(results["H4_rho_temp"]["n"])
+    assert close(results["H4_rho_temp"]["efeito"],rho) and close(results["H4_rho_temp"]["p_referencia"],p)
+    ufs=sorted({r["uf"] for r in base})
+    uf_mean={u:np.mean([float(r["excesso_log_ridge"]) for r in base if r["uf"]==u]) for u in ufs}
+    uf_region={r["uf"]:r["regiao"] for r in base}
+    h,p=stats.kruskal(*[[uf_mean[u] for u in ufs if uf_region[u]==g] for g in config["regioes"]])
+    support={r["id"]:r for r in load(HERE/"diagnosticos_uf.csv")}
+    kw_uf=support["H2_kw_medias_uf"]
+    assert close(kw_uf["estatistica"],h) and close(kw_uf["p_referencia"],p) and close(kw_uf["efeito"],h/26)
+    assert 0<float(kw_uf["p_permutacao"])<=1
+    for d in load(HERE/"decisoes.csv"):
+        assert d["decisao"]==("rejeita H0" if float(d["p"])<config["alpha_referencia"] else "não rejeita H0"), d["id"]
     # Padronização por UF torna o Pearson combinado igual à média das correlações ponderada por n.
     d=load(HERE/"h4_intra_uf.csv")
     eligible=[r for r in d if r["elegivel"]=="True"]

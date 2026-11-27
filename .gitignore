@@ -14,3 +14,6 @@ reproducao/
 # Arquivos da apresentação privada
 /apresentacao/
 /in1119-dengue.pptx
+
+# Figuras em PDF para os slides (geradas pelo notebook)
+resultados/figuras/pdf/

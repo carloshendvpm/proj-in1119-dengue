@@ -1,6 +1,6 @@
 {
-  "revisao": "02449f9da076c7a18888ea5fc07798998323e5db",
-  "e4": "e4-2a8d369c3d50668b",
+  "revisao": "5896d7fcf260ffe98958e8960456069766473d14",
+  "e4": "e4-02a471d9314b64c3",
   "modelo": "ridge",
   "ano": 2024,
   "n": 319,
@@ -13,8 +13,8 @@
     "Sul"
   ],
   "entradas_sha256": {
-    "analises/e4/tabela_2024.csv": "15a343c9debecc402095aef7a9b14e3130d40a330a9b88579011c98efe618cd5",
-    "analises/e4/SHA256SUMS": "76204227e3d05981ffa43c0c2fa88bb0b5558efcbb0df8ed89aa5043977f4836",
+    "analises/e4/tabela_2024.csv": "4b1eb37cac0ecf6b1e5dc3b1a042a27097709cc533c55818845bd19ca122cc8f",
+    "analises/e4/SHA256SUMS": "7144d788d2e1f17c7e3aa3a3af5ff1e90358b3f43c7ad19e5ae32a985957adaf",
     "analises/e3/requirements.lock": "695d03d0c52b57471d78fec0264d2f7df1fc33649fa59c563f8d54ff5269ded0"
   },
   "bootstrap": {
@@ -51,14 +51,17 @@
     "H2": "H/(N-1)",
     "H3": "delta_V com pesos 1/(n_r+1)",
     "H4_intra_UF": "postos médios, z-score ddof=0 por UF; Pearson concatenado",
-    "H5": "V de Cramér"
+    "H5": "V de Cramér",
+    "H4_clima": "Spearman com temp_hist 2010–2022, só municípios com clima_suficiente"
   },
   "holm": {
-    "P": 4,
+    "P": 5,
     "S2": 10,
+    "S3d": 3,
     "S3r": 5,
     "S3m": 2,
-    "S4r": 5
+    "S4r": 5,
+    "S4r_temp": 5
   },
   "convencao_S3m": "incluída pela aprovação das famílias propostas; complementos exploratórios",
   "e6_reservado": {
@@ -67,7 +70,9 @@
       2,
       3,
       4,
-      6
+      6,
+      10,
+      11
     ],
     "erro_tipico": "somente Ridge, mediana de |erro| nos cinco anos, piso de 0.10 log",
     "fora": [
@@ -88,6 +93,24 @@
       ],
       "margem_omnibus": 0.1,
       "zona_H2_UF_log": 0.1
+    },
+    "clima_subperiodos": {
+      "10": "temp_2010_2015",
+      "11": "temp_2016_2019"
     }
-  }
+  },
+  "permutacao_H2_uf": {
+    "B": 20000,
+    "fluxo": 3
+  },
+  "clima_git": {
+    "comando": [
+      "git",
+      "show",
+      "5896d7fcf260ffe98958e8960456069766473d14:dados/processed/municipios_caracteristicas.csv"
+    ],
+    "sha256": "7811633c1eaa355504d385df9d1aff9977216c699adb9f40154e76d984a921fa",
+    "variavel": "temp_hist (2010–2022) onde clima_suficiente; ausente nos demais"
+  },
+  "revisao_protocolo": "Recongelado em 2026-11-27, depois de ver os resultados da versão anterior: base com a lacuna do ES 2021 tratada (Fase 2), testes pré-registrados que faltavam (Welch, Mann–Whitney unilateral, Dunn dos níveis, H4 com temperatura, confirmação por médias de UF com p por permutação) e família P com 5 membros."
 }

@@ -8,12 +8,12 @@
       2013,
       2023
     ],
-    "linhas_por_modelo_supervisionado": 3509,
+    "linhas_por_modelo_supervisionado": 3500,
     "previsoes": 957,
     "sha256_previsoes_brutas_antes_da_juncao": {
-      "ridge": "1d0a6347f8d6fa1985b3ab19d5171ceefce3f38e433a7d541c07c37ab738df0d",
-      "mediana": "aa422abc6b8a69c116b8995f4726088091378fa5812a0a2f9a0f7b1902cb7dca",
-      "gradient_boosting": "3e8d3a61cb5d0a7e60267c5b103fb960ecacdabf0cfebd6f2356c0313919e528"
+      "ridge": "08223891c0a9f9b5fa388de5e0c3428b7ee134d01b63bf76ed5eda0d5c95a7fa",
+      "mediana": "b440b9e44fcc9b743af76bf807608a06f78327c209a599cf2858de2d8e338ce0",
+      "gradient_boosting": "57323b5933e2beb2d66a49d4bb8c1233ed3dd5485e0634b778db631cd248d5a2"
     },
     "paridade_com_e3_2023_max_abs_log": {
       "ridge": 0.0,
@@ -39,7 +39,7 @@
       }
     },
     "matrizes_identicas": true,
-    "linhas_treino_sondadas": 3509,
+    "linhas_treino_sondadas": 3500,
     "excessos_alterados_pela_sondagem": {
       "ridge": 319,
       "mediana": 319,

@@ -55,9 +55,9 @@
   },
   {
     "ano": 2022,
-    "linhas_por_corte": 2871,
+    "linhas_por_corte": 2862,
     "linhas_externas": 319,
-    "controle_negativo_detectado": 2871,
+    "controle_negativo_detectado": 2862,
     "maior_diferenca_previsao_log": {
       "perturbado": {
         "mediana": 0.0,
@@ -73,9 +73,9 @@
   },
   {
     "ano": 2023,
-    "linhas_por_corte": 3190,
+    "linhas_por_corte": 3181,
     "linhas_externas": 319,
-    "controle_negativo_detectado": 3190,
+    "controle_negativo_detectado": 3181,
     "maior_diferenca_previsao_log": {
       "perturbado": {
         "mediana": 0.0,

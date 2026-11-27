@@ -1,0 +1,14 @@
+hipotese,id,teste,h0,estatistica,p,p_tipo,efeito,ic95_inf,ic95_sup,n,G,decisao
+H1,H1_W,Shapiro–Wilk,o excesso segue distribuição normal,0.9945954976399123,0.32267231864001444,bruto,0.9945954976399123,,,319,27,não rejeita H0
+H2,H2_epsilon2,"Kruskal–Wallis, 5 regiões",o excesso tem a mesma distribuição nas regiões,83.76671720546607,1.3853109636439302e-16,Holm,0.26341734970272346,0.17414409257254582,0.4129093682988731,319,27,rejeita H0
+H2,H2_welch,ANOVA de Welch (concordância),o excesso tem a mesma média nas regiões,28.58423688464968,2.990652932885623e-15,bruto,,,,319,27,rejeita H0
+H2,H2_kw_medias_uf,Kruskal–Wallis nas médias das 27 UFs (permutação),"idem, com a UF como unidade",9.956034265558076,0.026948652567371632,permutação,0.38292439482915674,,,319,27,rejeita H0
+H3,H3_delta_V,"Van Elteren bilateral, baixa × alta dentro da região",o excesso é igual entre baixa e alta,6.239169946944686,8.797977409527613e-10,Holm,0.5842978481637873,,,217,20,rejeita H0
+H3,H3_delta_global,"Mann–Whitney unilateral, baixa > alta",o excesso é igual entre baixa e alta,10169.0,9.217547962748696e-13,Holm,0.5607397743841609,0.3857524924124788,0.7136137904437138,240,24,rejeita H0
+H3,H3_epsilon2_tres_niveis,"Kruskal–Wallis, 3 níveis",o excesso tem a mesma distribuição nos níveis,54.76552460425225,1.2817916346344602e-12,Holm,0.1722186308309819,0.0868597909662308,0.27330286969760825,319,27,rejeita H0
+H3,H3_welch,ANOVA de Welch (concordância),o excesso tem a mesma média nos níveis,31.37517874786437,3.738507723537038e-12,bruto,,,,319,27,rejeita H0
+H4,H4_rho,"Spearman, população",correlação nula com a população,-0.023808557828170186,0.6718391697930933,Holm,-0.023808557828170186,-0.14663025832862792,0.057083495074542676,319,27,não rejeita H0
+H4,H4_rho_temp,"Spearman, temperatura 2010–2022",correlação nula com a temperatura,-0.4537616712821827,4.31465088199138e-16,Holm,-0.4537616712821827,-0.6003707579109531,-0.30433697076918864,301,26,rejeita H0
+H4,H4_rho_medias_uf,"Spearman nas médias das UFs, população","idem, com a UF como unidade",-0.06043956043956045,0.7645842163210192,bruto,-0.06043956043956045,,,319,27,não rejeita H0
+H4,H4_rho_temp_medias_uf,"Spearman nas médias das UFs, temperatura","idem, com a UF como unidade",-0.4263247863247863,0.029872338795465216,bruto,-0.4263247863247863,,,317,26,rejeita H0
+H5,H5_V,Qui-quadrado região × recorde,a proporção de recordes é igual nas regiões,61.09335134824366,5.126514261311018e-12,Holm,0.43762450569892064,0.35192659536638393,0.5598212531098999,319,27,rejeita H0

@@ -1,8 +1,8 @@
 {
-  "id_configuracao": "e3-25737bef7d3ed18e",
+  "id_configuracao": "e3-43971a7cf81190d2",
   "configuracao": {
-    "revisao_dados": "02449f9da076c7a18888ea5fc07798998323e5db",
-    "especificacao_sha256": "ec3ffe9eea4886e0c788064ba302657b359cffbcc62fd1f69758e219c7753f96",
+    "revisao_dados": "5896d7fcf260ffe98958e8960456069766473d14",
+    "especificacao_sha256": "8ad79c4a4334b2a71099a83be0cc54454c4a153f6442a5e1883f910299af969c",
     "periodo_e3": [
       2019,
       2020,
@@ -52,8 +52,8 @@
   },
   "ambiente": {
     "python": "3.12.16",
-    "sistema": "macOS-27.2.1-arm64-arm-64bit",
-    "uv": "uv 0.13.8 (Homebrew 2026-11-12 aarch64-apple-darwin)",
+    "sistema": "macOS-27.0.1-arm64-arm-64bit",
+    "uv": "uv 0.13.10 (e3e7c1eac 2026-11-24 aarch64-apple-darwin)",
     "dependencias": {
       "joblib": "1.6.0",
       "numpy": "2.5.5",
@@ -67,7 +67,7 @@
         "internal_api": "openmp",
         "num_threads": 1,
         "prefix": "libomp",
-        "filepath": "analises/.uv-cache/archive-v0/q3Hg63lHVHD-CIhR/lib/python3.12/site-packages/sklearn/.dylibs/libomp.dylib",
+        "filepath": "/Users/joaopms/Documents/projeto_estatistica_IN1119/proj-in1119-dengue/analises/.uv-cache/archive-v0/dNdKCHcsRX0dBd7g/lib/python3.12/site-packages/sklearn/.dylibs/libomp.dylib",
         "version": null
       }
     ],
@@ -135,29 +135,29 @@
     "pythonhashseed": "221119"
   },
   "codigo_sha256": {
-    "e3.py": "0f28e095c53d89285fd330e6915ce66ae9a93202ec358edcb49d8b323ac12fa8",
+    "e3.py": "0a00480a37f7a2c03052590c6628c51ebb626a458282b74d6505c67a0b14d717",
     "diagnosticos.py": "23396cfe4ecbbd9e064f82113ee8e947cc9892eafbd05b8716f93e5a79ec1db9",
-    "test_e3.py": "7bcf7c53fe7ec5ffc0c3cbf0559345288c974afb349d4642486c0e60077e39ce",
-    "conferir.py": "1e453eba6722caec18eaa3e8720ba032839b962dd8468943244183e3ca825049",
+    "test_e3.py": "77b93f48520e19b847ffd8420e0525e4566791ff5e94eeb74aadbf7ccddb17cc",
+    "conferir.py": "003ebe3ce7548d6209ae5cf0804ea283cfd966f4a4d1e76cced6689c756e37f5",
     "requirements.lock": "695d03d0c52b57471d78fec0264d2f7df1fc33649fa59c563f8d54ff5269ded0",
     "rodar.sh": "f50db17d315605c512286197b241e8b20351cd4d2bbc715a615963cda48a842a"
   },
   "entradas": {
     "dados/processed/municipios_caracteristicas.csv": {
-      "sha256": "c98f70e11356e4d66ee360cd9e188a69bc2bcd2d0f6566b68d84fe3aefb4fbcd",
+      "sha256": "7811633c1eaa355504d385df9d1aff9977216c699adb9f40154e76d984a921fa",
       "comando": [
         "git",
         "show",
-        "02449f9da076c7a18888ea5fc07798998323e5db:dados/processed/municipios_caracteristicas.csv"
+        "5896d7fcf260ffe98958e8960456069766473d14:dados/processed/municipios_caracteristicas.csv"
       ],
       "retorno": 0
     },
     "dados/processed/incidencia_anual.csv": {
-      "sha256": "a1138f64734649bf3426ab700d567aeea28c5b5833b3d62963bc517ead2b55c4",
+      "sha256": "d27ba2b1ff6db902daebf15d768772f59da676bebb2b878fb772874a61a3c24e",
       "comando": [
         "git",
         "show",
-        "02449f9da076c7a18888ea5fc07798998323e5db:dados/processed/incidencia_anual.csv"
+        "5896d7fcf260ffe98958e8960456069766473d14:dados/processed/incidencia_anual.csv"
       ],
       "retorno": 0
     },
@@ -166,7 +166,7 @@
       "comando": [
         "git",
         "show",
-        "02449f9da076c7a18888ea5fc07798998323e5db:dados/processed/semanal_inc.csv"
+        "5896d7fcf260ffe98958e8960456069766473d14:dados/processed/semanal_inc.csv"
       ],
       "retorno": 0
     }
@@ -176,27 +176,67 @@
     "municipio_anos": 4466,
     "municipio_semanas": 232870
   },
+  "lacunas_fonte": [
+    [
+      "3201209",
+      2021
+    ],
+    [
+      "3201308",
+      2021
+    ],
+    [
+      "3201506",
+      2021
+    ],
+    [
+      "3202405",
+      2021
+    ],
+    [
+      "3203205",
+      2021
+    ],
+    [
+      "3204906",
+      2021
+    ],
+    [
+      "3205002",
+      2021
+    ],
+    [
+      "3205200",
+      2021
+    ],
+    [
+      "3205309",
+      2021
+    ]
+  ],
   "protegidos_antes": {
-    "arvore_dados_git": "647fc1042a69bf808266cc22acfe2dfef4c77a73",
+    "head": "5896d7fcf260ffe98958e8960456069766473d14",
+    "arvore_dados_git": "98ecec215b5629f0750f808c481f237c3e8fda18",
     "arquivos_sha256": {
-      "analises/e3/metodo.md": "ec3ffe9eea4886e0c788064ba302657b359cffbcc62fd1f69758e219c7753f96",
-      "dados/processed/SHA256SUMS": "638189b92a968d7f61ee5382072b900232a45e88463346de3bd5ed91bb6e7a82"
+      "analises/e3/metodo.md": "8ad79c4a4334b2a71099a83be0cc54454c4a153f6442a5e1883f910299af969c",
+      "dados/processed/SHA256SUMS": "be236fee5f0415f0e865b5affd56c5d42d73aa288d59752a45fdd66eb4dbdfe5"
     }
   },
   "protegidos_depois": {
-    "arvore_dados_git": "647fc1042a69bf808266cc22acfe2dfef4c77a73",
+    "head": "5896d7fcf260ffe98958e8960456069766473d14",
+    "arvore_dados_git": "98ecec215b5629f0750f808c481f237c3e8fda18",
     "arquivos_sha256": {
-      "analises/e3/metodo.md": "ec3ffe9eea4886e0c788064ba302657b359cffbcc62fd1f69758e219c7753f96",
-      "dados/processed/SHA256SUMS": "638189b92a968d7f61ee5382072b900232a45e88463346de3bd5ed91bb6e7a82"
+      "analises/e3/metodo.md": "8ad79c4a4334b2a71099a83be0cc54454c4a153f6442a5e1883f910299af969c",
+      "dados/processed/SHA256SUMS": "be236fee5f0415f0e865b5affd56c5d42d73aa288d59752a45fdd66eb4dbdfe5"
     }
   },
   "arquivos_sha256": {
-    "validacao_temporal.csv": "17927961ea97f81ae22defd8a22aaf1d1a52e9f8a705d7bd9015710c85672a63",
-    "selecao.json": "b1742d812d9d6722d91634fc6ca83d78d37a08b020cb33126983086523f14f7d",
-    "invariancia.json": "90a0f592b02b7fb3773ce23e8250513db542438f28e4d10ccf16cad3f17f875e",
-    "calibracao.csv": "9ac4bf920a170bea04391f11521ff4a8e00caa3f9545fdef0534a62f4aa28190",
-    "alertas_calibracao.csv": "665fb6dfab15fdaa3e36a0d1bfcca199b9b62a231a7acd15519ab4decd03b2ca",
-    "observado_previsto.svg": "48963b082e136280b991ebf2ca3c3cd0f8a03c0f42c3db78a67b7d8b4d875857",
-    "erro_anual_por_grupo.svg": "ec5637af47713d672400c6c37c08dd5d3a392c356d50b279cf60fa0f19ba16e8"
+    "validacao_temporal.csv": "199de0ae6de2d35632098ae1c45c532ac8eb2ed6be39d9678fc34bd9ec1536c1",
+    "selecao.json": "d788df6e4c5420832ae08fbc4503f8a73339306a363803312ff7fbc732f753e9",
+    "invariancia.json": "4d8afcd5f337598f3232b2af66b83142f67794d934795b74a28ca7d46d119a79",
+    "calibracao.csv": "6d0918f02bd30cbd39a05cbec279789b4ba5e5e75f1da3928fcedab75bfa0404",
+    "alertas_calibracao.csv": "0d1e2e788a49b844724522813b29f8f03f5c8fee8efda85a16dff9b30c6e5369",
+    "observado_previsto.svg": "b37ddbc38c6a000cb4e7ed161e60a9365e5c1c5d9781d39a9d6f3450c3878d42",
+    "erro_anual_por_grupo.svg": "635101008e2d7e04156d8e180f24432326c411410f1f28a2ad5c741a58d54130"
   }
 }

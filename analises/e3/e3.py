@@ -22,7 +22,7 @@ from threadpoolctl import threadpool_info, threadpool_limits
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-REV = "02449f9da076c7a18888ea5fc07798998323e5db"
+REV = "5896d7fcf260ffe98958e8960456069766473d14"  # Fase 1: lacuna do ES 2021 e clima 2010–2022
 SPEC = "analises/e3/metodo.md"
 DATA_HASHES = "dados/processed/SHA256SUMS"
 FIRST, FIRST_TRAIN, LAST = 2010, 2013, 2023
@@ -105,9 +105,12 @@ def load_panel():
         city = row["codigo_ibge"]
         key = city, year
         require(city in cities and key not in annual and FIRST <= year, f"Chave anual inválida: {key}")
-        incidence = float(row["incidencia_anual"])
-        require(cities[city] == (row["regiao"], row["uf"]) and row["ano_completo"] == "True"
-                and math.isfinite(incidence) and incidence >= 0, f"Linha anual inválida: {key}")
+        gap = row["lacuna_fonte"] == "True"  # lacuna da fonte (ES 2021): vira NaN e é tratada no ajuste
+        incidence = math.nan if gap else float(row["incidencia_anual"])
+        require(cities[city] == (row["regiao"], row["uf"])
+                and ((gap and row["ano_completo"] == "False" and row["incidencia_anual"] == "")
+                     or (not gap and row["ano_completo"] == "True" and math.isfinite(incidence) and incidence >= 0)),
+                f"Linha anual inválida: {key}")
         annual[key] = incidence
         expected_weeks[key] = int(row["semanas_esperadas"])
     require(set(annual) == {(c, y) for c in codes for y in range(FIRST, LAST + 1)},
@@ -132,12 +135,37 @@ def load_panel():
                                        "municipio_semanas": len(weekly)}
 
 
-def features(panel, year):
+def impute_gaps(history, geo):
+    """Preenche lacunas da fonte (NaN, em log1p) só com as colunas recebidas, isto é, anos anteriores ao alvo.
+
+    Regra B2: média de duas estimativas. Para frente: ano anterior do município mais a variação mediana dos
+    outros municípios da região. Para trás, só se o ano seguinte já estiver na janela: ano seguinte menos a
+    variação mediana da região. O resultado não fica abaixo de zero.
+    """
+    filled = history.copy()
+    regions = geo[:, 0]
+    for i, j in zip(*np.nonzero(np.isnan(history))):
+        estimates = []
+        for step in (-1, 1):
+            k = j + step
+            if not 0 <= k < history.shape[1]:
+                continue
+            peers = (regions == regions[i]) & np.isfinite(history[:, j]) & np.isfinite(history[:, k])
+            require(peers.any(), f"Região sem municípios observados para imputar a coluna {j}")
+            estimates.append(history[i, k] + np.median(history[peers, j] - history[peers, k]))
+        require(estimates and np.all(np.isfinite(estimates)), f"Lacuna sem vizinho observado: linha {i}")
+        filled[i, j] = max(0.0, float(np.mean(estimates)))
+    return filled
+
+
+def features(panel, geo, year):
+    """Defasagens 1–3 com lacunas imputadas; mediana, máximo e desvio-padrão só com anos observados."""
     history = np.log1p(panel[:, :year - FIRST])
     require(history.shape[1] == year - FIRST and year >= FIRST_TRAIN,
             f"Janela insuficiente para {year}")
-    return np.column_stack((history[:, -1:-4:-1], np.median(history, axis=1),
-                            history.max(axis=1), history.std(axis=1, ddof=1)))
+    lags = impute_gaps(history, geo)[:, -1:-4:-1]
+    return np.column_stack((lags, np.nanmedian(history, axis=1), np.nanmax(history, axis=1),
+                            np.nanstd(history, axis=1, ddof=1)))
 
 
 def encode_geography(train_geo, test_geo):
@@ -149,18 +177,21 @@ def encode_geography(train_geo, test_geo):
 def matrices(panel, geo, year):
     require(year in FOLDS, f"Ano fora de E3: {year}")
     train_years = range(FIRST_TRAIN, year)
-    train = np.concatenate([features(panel, t) for t in train_years])
+    train = np.concatenate([features(panel, geo, t) for t in train_years])
     labels = np.log1p(panel[:, FIRST_TRAIN - FIRST:year - FIRST]).T.ravel()
-    external = features(panel, year)
-    train_geo = np.tile(geo, (len(train_years), 1))
+    observed = np.isfinite(labels)  # lacuna da fonte nunca é alvo de treino
+    train, labels = train[observed], labels[observed]
+    external = features(panel, geo, year)
+    train_geo = np.tile(geo, (len(train_years), 1))[observed]
     train_g, test_g, categories = encode_geography(train_geo, geo)
     scaler = StandardScaler().fit(train)
     return {"numericos_treino": train, "numericos_externos": external, "rotulos": labels,
+            "linhas_observadas": observed,
             "ridge_treino": np.column_stack((scaler.transform(train), train_g)),
             "ridge_externo": np.column_stack((scaler.transform(external), test_g)),
             "boost_treino": np.column_stack((train, train_g)),
             "boost_externo": np.column_stack((external, test_g)),
-            "mediana_bruta": np.median(panel[:, :year - FIRST], axis=1),
+            "mediana_bruta": np.nanmedian(panel[:, :year - FIRST], axis=1),
             "centro": scaler.mean_, "escala": scaler.scale_,
             "categorias": categories}
 
@@ -189,24 +220,31 @@ def score(observed, raw):
 
 
 def records(codes, geo, panel, year, histories, predictions, config_id):
+    """Uma linha por município e modelo; lacuna da fonte no ano-alvo não é avaliada."""
     rows = []
+    trained_rows = int(np.isfinite(panel[:, FIRST_TRAIN - FIRST:year - FIRST]).sum())
     for i, city in enumerate(codes):
+        if not np.isfinite(panel[i, year - FIRST]):
+            continue
         history = float(histories[i])
         for name in MODELS:
             trained = name != "mediana"
             values = (city, year, name, *geo[i], FIRST, year - 1,
                       FIRST_TRAIN if trained else "", year - 1 if trained else "",
-                      len(codes) * (year - FIRST_TRAIN) if trained else 0, history, level(history),
+                      trained_rows if trained else 0, history, level(history),
                       *score(float(panel[i, year - FIRST]), predictions[name][i]), REV, config_id)
             rows.append(dict(zip(FIELDS, values, strict=True)))
     return rows
 
 
-def validate_rows(rows, codes, config_id, years=FOLDS):
-    expected = [(city, year, model) for year in years for city in codes for model in MODELS]
+def validate_rows(rows, codes, config_id, years=FOLDS, missing=frozenset()):
+    """`missing`: pares (município, ano) de lacuna da fonte, fora da avaliação e do treino."""
+    expected = [(city, year, model) for year in years for city in codes for model in MODELS
+                if (city, year) not in missing]
     actual = [(r["codigo_ibge"], int(r["ano_alvo"]), r["modelo"]) for r in rows]
     require(actual == expected, "Chave, número ou ordem de linhas divergente")
     numeric = FIELDS[12:19]
+    gaps = Counter(year for _, year in missing)
     for row in rows:
         require(list(row) == FIELDS and row["revisao_dados"] == REV
                 and row["id_configuracao"] == config_id, "Contrato ou manifesto divergente")
@@ -216,7 +254,8 @@ def validate_rows(rows, codes, config_id, years=FOLDS):
                 ({"ano_inicio_treino_painel", "ano_fim_treino_painel"} if is_median else set()),
                 "Nulabilidade inválida")
         require(int(row["ano_inicio_historico"]) == FIRST and int(row["ano_fim_historico"]) == year-1
-                and int(row["n_treino_painel"]) == (0 if is_median else len(codes) * (year - FIRST_TRAIN))
+                and int(row["n_treino_painel"]) == (0 if is_median else len(codes) * (year - FIRST_TRAIN)
+                                                    - sum(n for y, n in gaps.items() if FIRST_TRAIN <= y < year))
                 and (is_median or (int(row["ano_inicio_treino_painel"]) == FIRST_TRAIN
                                    and int(row["ano_fim_treino_painel"]) == year-1)),
                 "Ano de treino inválido")
@@ -272,18 +311,21 @@ def verify_fold(panel, geo, year, bundle, baseline_predictions):
     """Sonda cada linha do código real e ajusta novamente a partir de duas entradas alteradas."""
     sizes = []
     controls = 0
-    for t in range(FIRST_TRAIN, year):
+    start = 0
+    for k, t in enumerate(range(FIRST_TRAIN, year)):
+        keep = bundle["linhas_observadas"][k * len(geo):(k + 1) * len(geo)]  # sem as lacunas da fonte
+        size = int(keep.sum())
         altered = perturb(panel, t)
-        start = (t - FIRST_TRAIN) * len(geo)
-        block = bundle["numericos_treino"][start:start + len(geo)]
-        np.testing.assert_array_equal(block, features(altered, t))
-        labels_altered = np.log1p(altered[:, t - FIRST])
-        require(np.all(labels_altered != bundle["rotulos"][start:start + len(geo)]),
+        block = bundle["numericos_treino"][start:start + size]
+        np.testing.assert_array_equal(block, features(altered, geo, t)[keep])
+        labels_altered = np.log1p(altered[keep, t - FIRST])
+        require(np.all(labels_altered != bundle["rotulos"][start:start + size]),
                 "Perturbação de linha não exercitou seu alvo")
-        bad_history = np.log1p(altered[:, :year - FIRST]).max(axis=1)
-        bad_original = np.log1p(panel[:, :year - FIRST]).max(axis=1)
-        controls += int(np.count_nonzero(bad_history != bad_original))
-        sizes.append(len(block))
+        bad_history = np.nanmax(np.log1p(altered[:, :year - FIRST]), axis=1)
+        bad_original = np.nanmax(np.log1p(panel[:, :year - FIRST]), axis=1)
+        controls += int(np.count_nonzero((bad_history != bad_original)[keep]))
+        sizes.append(size)
+        start += size
     count = sum(sizes)
     require(controls == count == len(bundle["rotulos"]), "Controle negativo incompleto")
     error = {}
@@ -300,6 +342,33 @@ def verify_fold(panel, geo, year, bundle, baseline_predictions):
     return {"ano": year, "linhas_por_corte": count, "linhas_externas": len(geo),
             "controle_negativo_detectado": controls,
             "maior_diferenca_previsao_log": error}
+
+
+def same_content(a, b, tol=1e-9):
+    """Compara uma saída com sua reexecução: números com tolerância, o resto exato.
+
+    A BLAS do sistema muda os últimos dígitos (~1e-11) entre máquinas. Hashes de bytes de ponto flutuante
+    (chaves com "sha256" nos JSON) variam pelo mesmo motivo e ficam de fora; os números que eles selam são
+    comparados diretamente.
+    """
+    def equal(x, y):
+        if isinstance(x, dict):
+            return x.keys() == y.keys() and all("sha256" in k or equal(x[k], y[k]) for k in x)
+        if isinstance(x, list):
+            return len(x) == len(y) and all(map(equal, x, y))
+        try:
+            fx, fy = float(x), float(y)
+        except (TypeError, ValueError):
+            return x == y
+        return (math.isnan(fx) and math.isnan(fy)) or math.isclose(fx, fy, rel_tol=tol, abs_tol=tol)
+
+    if a.suffix == ".csv":
+        with a.open(encoding="utf-8", newline="") as fa, b.open(encoding="utf-8", newline="") as fb:
+            ra, rb = list(csv.reader(fa)), list(csv.reader(fb))
+        return len(ra) == len(rb) and all(len(x) == len(y) and all(map(equal, x, y)) for x, y in zip(ra, rb))
+    if a.suffix == ".json":
+        return equal(json.loads(a.read_text()), json.loads(b.read_text()))
+    return a.read_bytes() == b.read_bytes()
 
 
 def dump(path, data):
@@ -338,7 +407,8 @@ def main():
     path = out / "validacao_temporal.csv"
     csv_write(path, rows)
     rows = csv_read(path)
-    validate_rows(rows, codes, config_id)
+    gaps = {(codes[i], int(FIRST + j)) for i, j in zip(*np.nonzero(np.isnan(panel)))}
+    validate_rows(rows, codes, config_id, missing=gaps)
     selected = choose(rows)
     dump(out / "selecao.json", selected)
     files = report_calibration(rows, out, csv_write)
@@ -358,7 +428,7 @@ def main():
           "codigo_sha256": {name: sha((HERE / name).read_bytes()) for name in
                             ("e3.py", "diagnosticos.py", "test_e3.py", "conferir.py",
                              "requirements.lock", "rodar.sh")},
-          "entradas": inputs, "quantidades": sizes, "protegidos_antes": before, "protegidos_depois": after,
+          "entradas": inputs, "quantidades": sizes, "lacunas_fonte": sorted(map(list, gaps)), "protegidos_antes": before, "protegidos_depois": after,
           "arquivos_sha256": {name: sha((out / name).read_bytes()) for name in
                               ["validacao_temporal.csv", "selecao.json", "invariancia.json", *files]}})
     print(json.dumps(selected, ensure_ascii=False), flush=True)

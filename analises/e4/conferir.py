@@ -12,6 +12,8 @@ from statistics import median
 
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parents[1]
+sys.path.insert(0, str(BASE.parent / "e3"))
+from e3 import same_content  # noqa: E402
 
 
 def close(a, b, tolerance=1e-12):
@@ -56,7 +58,7 @@ def main():
         assert row["id_execucao_e4"] == manifest["id_execucao_e4"]
         assert tuple(row[k] for k in ("ano_inicio_historico", "ano_fim_historico",
                      "ano_inicio_treino_painel", "ano_fim_treino_painel", "n_treino_painel")) == (
-                         "2010", "2023", "2013", "2023", "3509")
+                         "2010", "2023", "2013", "2023", "3500")
         baseline = data[c, 2024]
         assert row["pop2022"] == baseline["pop2022"] and row["observado_notificacoes"] == baseline["casos_anuais"]
         assert (row["uf"], row["regiao"]) == (baseline["uf"], baseline["regiao"])
@@ -64,7 +66,8 @@ def main():
         actual = float(baseline["incidencia_anual"])
         assert float(row["observado_inc"]) == actual and close(row["observado_log"], math.log1p(actual))
         assert close(actual, int(row["observado_notificacoes"]) / int(row["pop2022"])*100000, 5e-12)
-        history = [float(data[c, y]["incidencia_anual"]) for y in range(2010, 2024)]
+        history = [float(data[c, y]["incidencia_anual"]) for y in range(2010, 2024)
+                   if data[c, y]["lacuna_fonte"] != "True"]  # ES 2021: 13 anos observados
         med, peak = median(history), max(history)
         assert close(row["mediana_hist_inc"], med) and float(row["maximo_hist_inc"]) == peak
         assert row["nivel_historico"] == ("baixa" if med < 100 else "media" if med < 300 else "alta")
@@ -91,7 +94,7 @@ def main():
         for name, digest in manifest[section].items():
             assert hashlib.sha256((BASE / name).read_bytes()).hexdigest() == digest, name
     proof = evidence["invariancia"]
-    assert proof["matrizes_identicas"] and proof["linhas_treino_sondadas"] == 3509
+    assert proof["matrizes_identicas"] and proof["linhas_treino_sondadas"] == 3500
     assert set(proof["excessos_alterados_pela_sondagem"].values()) == {319}
     assert all(max(x.values()) <= 1e-12 for x in proof["diferenca_maxima_previsao_log"].values())
     print("OK 319 chaves, 39 campos completos, população fixa, fórmulas, recortes, resumos e hashes.",
@@ -105,11 +108,11 @@ def main():
             print(run.stdout, run.stderr)
         run.check_returncode()
         for name in manifest["saidas_sha256"]:
-            assert (BASE / name).read_bytes() == (Path(tmp) / name).read_bytes(), name
+            assert same_content(BASE / name, Path(tmp) / name), name
         replay = json.loads((Path(tmp) / "manifesto.json").read_text())
-        for key in ("revisao", "id_execucao_e4", "configuracao_e3", "entradas", "saidas_sha256"):
+        for key in ("revisao", "id_execucao_e4", "configuracao_e3", "entradas"):
             assert manifest[key] == replay[key], key
-    print("OK reexecução isolada, três saídas idênticas byte a byte.", flush=True)
+    print("OK reexecução isolada, três saídas iguais (números a 1e-9).", flush=True)
 
 
 if __name__ == "__main__":

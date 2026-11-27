@@ -1,0 +1,23 @@
+codigo_ibge,municipio,uf,regiao,ano_epi,lacuna_fonte,nivel_transmissao
+1501808,Breves,PA,Norte,2022,False,baixa
+3201308,Cariacica,ES,Sudeste,2021,True,alta
+3202405,Guarapari,ES,Sudeste,2021,True,alta
+4104204,Campo Largo,PR,Sul,2011,False,baixa
+4107652,Fazenda Rio Grande,PR,Sul,2012,False,baixa
+4107652,Fazenda Rio Grande,PR,Sul,2013,False,baixa
+4107652,Fazenda Rio Grande,PR,Sul,2017,False,baixa
+4107652,Fazenda Rio Grande,PR,Sul,2018,False,baixa
+4119509,Piraquara,PR,Sul,2013,False,baixa
+4119509,Piraquara,PR,Sul,2014,False,baixa
+4119509,Piraquara,PR,Sul,2015,False,baixa
+4119509,Piraquara,PR,Sul,2017,False,baixa
+4119509,Piraquara,PR,Sul,2021,False,baixa
+4203204,Camboriú,SC,Sul,2010,False,baixa
+4203204,Camboriú,SC,Sul,2011,False,baixa
+4203204,Camboriú,SC,Sul,2012,False,baixa
+4203204,Camboriú,SC,Sul,2013,False,baixa
+4211900,Palhoça,SC,Sul,2018,False,baixa
+4303103,Cachoeirinha,RS,Sul,2012,False,baixa
+4322400,Uruguaiana,RS,Sul,2011,False,baixa
+4322400,Uruguaiana,RS,Sul,2018,False,baixa
+4322400,Uruguaiana,RS,Sul,2020,False,baixa

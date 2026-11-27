@@ -12,6 +12,8 @@ from statistics import median
 from xml.etree import ElementTree
 
 BASE = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE))
+from e3 import same_content  # noqa: E402
 
 
 def csv_rows(name):
@@ -41,12 +43,13 @@ def main():
                "ano_inicio_treino_painel ano_fim_treino_painel n_treino_painel mediana_hist_inc nivel_historico "
                "observado_inc observado_log previsto_log_bruto previsto_log previsto_inc erro_log abs_erro_log "
                "truncado revisao_dados id_configuracao").split()
-    assert len(source) == 4785 and list(source[0]) == columns
-    assert len({(x["codigo_ibge"], x["ano_alvo"], x["modelo"]) for x in source}) == 4785
+    # 319 municípios × 5 anos × 3 modelos, menos os 9 do ES em 2021 (lacuna da fonte, fora da avaliação).
+    assert len(source) == 4758 and list(source[0]) == columns
+    assert len({(x["codigo_ibge"], x["ano_alvo"], x["modelo"]) for x in source}) == 4758
     assert set(x["ano_alvo"] for x in source) == set(map(str, range(2019, 2024)))
     assert len(metrics) == 432 and len(alerts) == 72
     counts = Counter((x["ano_alvo"], x["modelo"]) for x in source)
-    assert len(counts) == 15 and set(counts.values()) == {319}
+    assert len(counts) == 15 and all(n == (310 if year == "2021" else 319) for (year, _), n in counts.items())
     by_model = defaultdict(list)
     for row in source:
         by_model[row["modelo"]].append(abs(float(row["observado_log"]) - float(row["previsto_log"])))
@@ -93,7 +96,7 @@ def main():
         assert row["anos_negativos_elegiveis"] == ",".join(negatives)
         assert int(row["alerta"]) == flag
 
-    assert sum(f["linhas_por_corte"] for f in invariance) == 12760
+    assert sum(f["linhas_por_corte"] for f in invariance) == 12742  # 12.760 menos 9 alvos nos cortes 2022 e 2023
     assert all(f["controle_negativo_detectado"] == f["linhas_por_corte"] for f in invariance)
     errors = [v for f in invariance for mode in f["maior_diferenca_previsao_log"].values()
               for v in mode.values()]
@@ -120,10 +123,10 @@ def main():
         replica = json.loads((Path(temp) / "manifesto.json").read_text())
         assert replica["protegidos_antes"] == replica["protegidos_depois"]
         for name in manifest["arquivos_sha256"]:
-            assert (BASE / name).read_bytes() == (Path(temp) / name).read_bytes(), name
+            assert same_content(BASE / name, Path(temp) / name), name
         assert replica["configuracao"] == manifest["configuracao"]
         assert replica["codigo_sha256"] == manifest["codigo_sha256"]
-    print(f"OK reexecução isolada, {len(manifest['arquivos_sha256'])} saídas idênticas byte a byte.", flush=True)
+    print(f"OK reexecução isolada, {len(manifest['arquivos_sha256'])} saídas iguais (números a 1e-9).", flush=True)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 {
-  "revisao": "02449f9da076c7a18888ea5fc07798998323e5db",
+  "revisao": "5896d7fcf260ffe98958e8960456069766473d14",
   "threads_configurados": {
     "OMP_NUM_THREADS": "1",
     "OPENBLAS_NUM_THREADS": "1",
@@ -18,52 +18,56 @@
     "threadpoolctl": "3.8.0"
   },
   "insumos": {
-    "analises/e4/tabela_2024.csv": "15a343c9debecc402095aef7a9b14e3130d40a330a9b88579011c98efe618cd5",
-    "analises/e4/SHA256SUMS": "76204227e3d05981ffa43c0c2fa88bb0b5558efcbb0df8ed89aa5043977f4836",
-    "analises/e3/validacao_temporal.csv": "17927961ea97f81ae22defd8a22aaf1d1a52e9f8a705d7bd9015710c85672a63",
+    "analises/e4/tabela_2024.csv": "4b1eb37cac0ecf6b1e5dc3b1a042a27097709cc533c55818845bd19ca122cc8f",
+    "analises/e4/SHA256SUMS": "7144d788d2e1f17c7e3aa3a3af5ff1e90358b3f43c7ad19e5ae32a985957adaf",
+    "analises/e3/validacao_temporal.csv": "199de0ae6de2d35632098ae1c45c532ac8eb2ed6be39d9678fc34bd9ec1536c1",
     "analises/e3/requirements.lock": "695d03d0c52b57471d78fec0264d2f7df1fc33649fa59c563f8d54ff5269ded0",
-    "analises/e3/SHA256SUMS": "af4b3f9216fa48e213f2fd428bfefefe71c5ac66cae04952cdd2cfaca1faa6d2",
-    "analises/e5/SHA256SUMS": "19be57691fb5f41f61c41989010a5970557c70cd838d39ca1e33809d65c423ea",
-    "analises/e5/congelamento.json": "af4bae0fdf4b135a5d7c950ea264690903bc516f6368c347fc3dd95e1e30ba96"
+    "analises/e3/SHA256SUMS": "f9102dae9da483c19816750ac805b23ae02c15671ee1f3462b4a6ca8e97f41e1",
+    "analises/e5/SHA256SUMS": "daf8689025e7e8ebe97a7bdec4952cc6b0ca7c8eeb610c01ee7cd021dc8ea761",
+    "analises/e5/congelamento.json": "a59583225520ad63155e3dae72bb92479476cf7aab7a7bc59c587b2b77d52e75"
   },
   "anual_git": {
     "comando": [
       "git",
       "show",
-      "02449f9da076c7a18888ea5fc07798998323e5db:dados/processed/incidencia_anual.csv"
+      "5896d7fcf260ffe98958e8960456069766473d14:dados/processed/incidencia_anual.csv"
     ],
-    "sha256": "a1138f64734649bf3426ab700d567aeea28c5b5833b3d62963bc517ead2b55c4"
+    "sha256": "d27ba2b1ff6db902daebf15d768772f59da676bebb2b878fb772874a61a3c24e"
   },
-  "codigo_congelado_sha256": "d9de5c04e9044e7994e83fb0b47743664a39bc300d8af2de658816e1cd1da03e",
-  "parametros_sha256": "6445edbc616153504b0c3d7209b59a4ccc1708609256b51d27162bee3b55a52b",
+  "codigo_congelado_sha256": "89e6807d17f7827080a5462d310b9f5c21893919fb0d983a976d7272bf8c8044",
+  "parametros_sha256": "d7dbafef8c49d41eba0069731c52befe805a521fdd43e80aadff1dc8054bc8fc",
   "protegidos_antes": {
-    "analises/e3/SHA256SUMS": "af4b3f9216fa48e213f2fd428bfefefe71c5ac66cae04952cdd2cfaca1faa6d2",
-    "analises/e4/SHA256SUMS": "76204227e3d05981ffa43c0c2fa88bb0b5558efcbb0df8ed89aa5043977f4836",
-    "E5/SHA256SUMS": "19be57691fb5f41f61c41989010a5970557c70cd838d39ca1e33809d65c423ea"
+    "analises/e3/SHA256SUMS": "f9102dae9da483c19816750ac805b23ae02c15671ee1f3462b4a6ca8e97f41e1",
+    "analises/e4/SHA256SUMS": "7144d788d2e1f17c7e3aa3a3af5ff1e90358b3f43c7ad19e5ae32a985957adaf",
+    "HEAD": "febd8d137e620df61b07cbd5c9e3629edda41874",
+    "E5/SHA256SUMS": "daf8689025e7e8ebe97a7bdec4952cc6b0ca7c8eeb610c01ee7cd021dc8ea761"
   },
   "protegidos_depois": {
-    "analises/e3/SHA256SUMS": "af4b3f9216fa48e213f2fd428bfefefe71c5ac66cae04952cdd2cfaca1faa6d2",
-    "analises/e4/SHA256SUMS": "76204227e3d05981ffa43c0c2fa88bb0b5558efcbb0df8ed89aa5043977f4836",
-    "E5/SHA256SUMS": "19be57691fb5f41f61c41989010a5970557c70cd838d39ca1e33809d65c423ea"
+    "analises/e3/SHA256SUMS": "f9102dae9da483c19816750ac805b23ae02c15671ee1f3462b4a6ca8e97f41e1",
+    "analises/e4/SHA256SUMS": "7144d788d2e1f17c7e3aa3a3af5ff1e90358b3f43c7ad19e5ae32a985957adaf",
+    "HEAD": "febd8d137e620df61b07cbd5c9e3629edda41874",
+    "E5/SHA256SUMS": "daf8689025e7e8ebe97a7bdec4952cc6b0ca7c8eeb610c01ee7cd021dc8ea761"
   },
   "mudancas_externas": [],
   "saidas_sha256": {
-    "matriz.csv": "5a9b0ef024da1c7e98b7373981d8bad45a29e37aea02b6c599ff95ab1f49daca",
-    "comparacoes.csv": "a9371f4cbaf2b992b920561bd7bf986ab339fb2df89f71accd4f3f97395d6d7a",
-    "conclusoes.csv": "1a73ac2e02f2ba657ebda2d251349dd83366f18894eb0729589e25ac2cd7420d",
-    "conclusoes_efeitos.csv": "f59a54869a0f092ef83d68d60668c96d0161956c6d0f0d900580eb808477f2ba",
-    "efeitos.csv": "2aec6a795eeda7fca5cf09ac2aa74d5bea6f45063ffc71f81d7b8a7e834112b3",
-    "cobertura.csv": "35e85695d159d43740aec4fc6a9c84e7d91236dd381fdf05a053d42f60fd7a1c",
-    "exclusao_uf.csv": "a6176e11fea304f8ce50a4a72588dd205d11aa62201a8994dcdd6fb908768368",
-    "apoio_uf.csv": "5bbb2785f2cfce4a79a081be764f5964e56028e5baf5002d52e59c1b9802183d",
-    "resumo_ufs.csv": "9a85d4969cee31ff03f18a769faa866684b6cc0003a2a8611001ecc71c584fb0",
-    "h1_qq.svg": "523659c4f69f2de4e6768377118bf6e31e1ac9b996c6080a8608eba5837d915d",
-    "diagnostico.json": "7df4fae46cf3f9ae64bc98fb1e83fb77096c69e83b92808fb20d02833fc09e91",
-    "cenarios/0.csv": "ba32a20b7a48ff99fb61553038efd46b2afe4b1b8ca658138af006e9dd93187a",
-    "cenarios/1.csv": "de6d854a0d1a35bfcad116dcb0b339f164b0fdc1cc51ea9b546540db66d7121c",
-    "cenarios/2.csv": "35c81b81f4ba665c1d6be31f628f0b57a9d4cf7255cca55ba03b50bf708553bf",
-    "cenarios/3.csv": "308422a5ef8fbc7fba47964d5808af75efa8da364689299fb1e17c5503b3acee",
-    "cenarios/4.csv": "8ce17d90e9042442d4a67f810a91b9d256d6ae51a1e8208293b6b965d2bcf544",
-    "cenarios/6.csv": "91fa444ae6c34b47e838cedd91020a3f0fc1f4cddbc47b6796e79f5475eba2ad"
+    "matriz.csv": "f0168f7334e8838a6dc31595436a119cf30a5a17d0955baf21bcf63c668f2aa9",
+    "comparacoes.csv": "6e0be869983baf1d5694a3feb3a9f9e624433877f7d6bb09c3d80cc39c3e0234",
+    "conclusoes.csv": "6ff201d4f28b8b5a8e1a1c1ce5d2c97afbbef8cdf372bd579179877cffa49c2c",
+    "conclusoes_efeitos.csv": "3e9ad57978ea201d665669ff57f6a81fff9fc5d87c6009e44bf2625353345201",
+    "efeitos.csv": "9aa39543ab5f543746e081cc63a7fa6e2f0e4616081450286dd519f643bd94eb",
+    "cobertura.csv": "b672bd1bf487c6ea0fccaa6f8a5194403d12d2469a284b7d433ac778c244e360",
+    "exclusao_uf.csv": "944784c116e71c53a12036179eff4703495e1efa60e457e2711897ab1f8fa0f6",
+    "apoio_uf.csv": "d4d18efe8df724f860dbd63ecb17afc60d6bd495cffe60522d97023f5b9a9795",
+    "resumo_ufs.csv": "c8b7205daec2aecc77e99fe8bb78d2adef1007e3dff7f8ad314967e63b8049b9",
+    "h1_qq.svg": "693c64fa5d0c036cab03d697771ecc9dfa3be46e21bd55855ca4537047338326",
+    "diagnostico.json": "6c4df47812b65f95afedf30b5477836bc97b55747dcb2082013ba6a4be2cb1bf",
+    "cenarios/0.csv": "130e7a4cbe5bf42f0703ca792c31465f6ad105e4a70dfb5fde4c5968f2eae1b8",
+    "cenarios/1.csv": "cdd42b2ebfa0d31875f27a9b3cff36a07e6336c7acb842a03cceb0bcb3c4f549",
+    "cenarios/10.csv": "0d38da84b9aa44eb1c617f265b3fd5e15694208b92a3ecd0d9d6d7883e898d11",
+    "cenarios/11.csv": "b975d73c4de8efba4e229261588d6142102ca89b182934aa863160c5ef552c16",
+    "cenarios/2.csv": "b3c1ef6a9cf95354028b633542c0cd8d627118edf5c3d6b9fff038be5cbdb727",
+    "cenarios/3.csv": "8e01a6455cf6956e485e082ac37292221ae39cd548d485278546db572d99ff4a",
+    "cenarios/4.csv": "861d59f15b3eb0096816cfd8bd65f70967ab5848350b7b505a23b93a5dd1fecf",
+    "cenarios/6.csv": "a1faf830956e2d33d41d35dc8175d3aa2ec2fc93fe262d47e7dc26ce3234016e"
   }
 }

@@ -21,12 +21,14 @@ from estatistica import (blocks, chi_table, dominance, h3_weights, kw, moments, 
                          sample_blocks, spearman, van_elteren, vectorize)
 
 NAMES = {0: "Ridge · E5", 1: "Mediana histórica", 2: "Gradient boosting",
-         3: "Ridge / erro típico", 4: "Tercis históricos", 6: "Segundo maior ano"}
+         3: "Ridge / erro típico", 4: "Tercis históricos", 6: "Segundo maior ano",
+         10: "Temperatura 2010–2015", 11: "Temperatura 2016–2019"}
 PRIMARY = {"H1":"H1_assimetria","H2":"H2_epsilon2","H3":"H3_delta_V","H4":"H4_rho","H5":"H5_V"}
 MUNICIPAL = {"H2_delta_Sul__demais":"H2_media_uf_Sul__demais",
              "H3_delta_V":"H3_delta_V_ufs","H4_rho":"H4_rho_intra_uf",
+             "H4_rho_temp":"H4_rho_temp_medias_uf",
              "H5_diff_pp_Sul__demais":"H5_media_uf_Sul__demais"}
-SECONDARY = {"H2":"H2_delta_Sul__demais","H5":"H5_diff_pp_Sul__demais"}
+SECONDARY = {"H2":"H2_delta_Sul__demais","H4":"H4_rho_temp","H5":"H5_diff_pp_Sul__demais"}
 
 
 def read_csv(path):
@@ -43,8 +45,9 @@ def snapshots():
     return protected
 
 
-def errors_from_e3(codes, rows, years, floor):
-    expected={(c,y) for c in codes for y in years}
+def errors_from_e3(codes, rows, years, floor, gaps=frozenset()):
+    """Erro típico do Ridge fora do treino; lacunas da fonte (ver manifesto de E3) não têm erro."""
+    expected={(c,y) for c in codes for y in years}-set(gaps)
     errors={}
     for row in rows:
         if row["modelo"]!="ridge":
@@ -55,7 +58,7 @@ def errors_from_e3(codes, rows, years, floor):
                 f"Erro pré-2024 inválido: {key}")
         errors[key]=value
     require(set(errors)==expected,"Falta erro Ridge fora do treino: cenário 3 incompleto")
-    raw=np.array([np.median([errors[c,y] for y in years]) for c in codes])
+    raw=np.array([np.median([errors[c,y] for y in years if (c,y) in errors]) for c in codes])
     return raw,np.maximum(floor,raw)
 
 
@@ -67,14 +70,18 @@ def history_thresholds(codes, rows, bounds):
         y=int(row["ano_epi"])
         if y not in years:
             continue
+        if row.get("lacuna_fonte")=="True":  # ES 2021: fora do histórico, como em E4 e no notebook
+            expected.discard((row["codigo_ibge"],y))
+            continue
         key=(row["codigo_ibge"],y)
         value=float(row["incidencia_anual"])
         require(key in expected and key not in hist and math.isfinite(value) and value>=0
                 and row["ano_completo"]=="True",f"Histórico inválido: {key}")
         hist[key]=value
     require(set(hist)==expected,"Histórico não completo")
-    values=np.sort(np.array([[hist[c,y] for y in years] for c in codes]),axis=1)
-    return values[:,-1], values[:,-2], np.median(values,axis=1)
+    values=[np.sort([hist[c,y] for y in years if (c,y) in hist]) for c in codes]
+    return (np.array([v[-1] for v in values]),np.array([v[-2] for v in values]),
+            np.array([np.median(v) for v in values]))
 
 
 def tercile_groups(values, quantiles):
@@ -88,11 +95,18 @@ def data_cases(freeze,cfg):
     base=read_input(cfg)
     rows=read_csv(ROOT/"analises/e4/tabela_2024.csv")
     codes=list(base["codigo"])
+    gaps={tuple(g) for g in json.loads((ROOT/"analises/e3/manifesto.json").read_text())["lacunas_fonte"]}
     raw,error=errors_from_e3(codes,read_csv(ROOT/"analises/e3/validacao_temporal.csv"),
-                            freeze["anos_erro"],freeze["piso_log"])
+                            freeze["anos_erro"],freeze["piso_log"],gaps)
+    # Subperíodos da temperatura (Parte 1), na mesma amostra de clima suficiente; só para a H4.
+    clima=subprocess.run(cfg["clima_git"]["comando"],cwd=ROOT,capture_output=True,check=True).stdout
+    import hashlib
+    require(hashlib.sha256(clima).hexdigest()==cfg["clima_git"]["sha256"],"Clima da Parte 1 divergente")
+    climate={r["codigo_ibge"]:r for r in csv.DictReader(io.StringIO(clima.decode("utf-8")))}
+    periods={int(i):np.array([float(climate[c][col]) if climate[c][col] else np.nan for c in codes])
+             for i,col in cfg["e6_reservado"]["clima_subperiodos"].items()}
     git_cmd=freeze["anual_git"]["comando"]
     annual=subprocess.run(git_cmd,cwd=ROOT,capture_output=True,check=True)
-    import hashlib
     require(hashlib.sha256(annual.stdout).hexdigest()==freeze["anual_git"]["sha256"],"Git anual divergente")
     print("Comando:",*git_cmd,"| código de saída:",annual.returncode,flush=True)
     maximum,second,hist_median=history_thresholds(codes,csv.DictReader(io.StringIO(
@@ -106,7 +120,8 @@ def data_cases(freeze,cfg):
            2:{**base,"excesso":np.array([float(r["excesso_log_gradient_boosting"]) for r in rows])},
            3:{**base,"excesso":base["excesso"]/error},
            4:None if levels is None else {**base,"nivel":levels},
-           6:{**base,"recorde":(observed>second).astype(int)}}
+           6:{**base,"recorde":(observed>second).astype(int)},
+           **{i:{**base,"temp":t} for i,t in periods.items()}}
     extra={"observado":observed,"mediana_historica":hist_median,"maximo":maximum,"segundo":second,
            "erro_sem_piso":raw,"erro_tipico":error}
     indicators={"tercis":cuts.tolist(),"piso_log":freeze["piso_log"],
@@ -133,8 +148,9 @@ def effect(data,cfg,weights,kind):
         value,_=van_elteren(pair,list(weights.values())) if len(weights)>=cfg["minimos"]["H3_regioes"] else (None,None)
         return {"H3_delta_V":value}
     if kind=="H4":
+        ok=np.isfinite(data["temp"])  # clima só onde a temperatura 2010–2022 é suficiente
         return {"H4_rho":spearman(data["pop"],x),"H4_rho_Centro-Oeste":
-                spearman(data["pop"][parts[0]],x[parts[0]])}
+                spearman(data["pop"][parts[0]],x[parts[0]]),"H4_rho_temp":spearman(data["temp"][ok],x[ok])}
     if kind=="H5":
         chi,_=chi_table([m.sum() for m in parts],[y[m].sum() for m in parts])
         south=r=="Sul"
@@ -156,6 +172,9 @@ def support_masks(data,cfg,weights,identifier):
         return all_rows,[sul,~sul]
     if identifier in ("H2_epsilon2","H5_V"):
         return all_rows,regions
+    if identifier=="H4_rho_temp":
+        ok=np.isfinite(data["temp"])
+        return ok,[ok]
     if identifier=="H4_rho_Centro-Oeste":
         return regions[0],regions[:1]
     if identifier.startswith("H5_prop_"):
@@ -336,6 +355,7 @@ def export_scenarios(out, cases, extra):
              "escala_excesso":"adimensional" if tag==3 else "log",
              "erro_mediano_pre2024_log":extra["erro_sem_piso"][i] if tag==3 else None,
              "divisor_erro_tipico_log":extra["erro_tipico"][i] if tag==3 else None,
+             "temp_hist":None if np.isnan(data["temp"][i]) else data["temp"][i],
              "observado_inc":extra["observado"][i],"limiar_recorde_inc":(
                  extra["segundo"][i] if tag==6 else extra["maximo"][i]),
              "recorde":int(data["recorde"][i])}

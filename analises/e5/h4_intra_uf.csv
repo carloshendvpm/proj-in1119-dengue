@@ -3,26 +3,26 @@ AC,Norte,1,False,n abaixo do mínimo; população sem variância; excesso sem va
 AL,Nordeste,2,False,n abaixo do mínimo,0,0,,
 AM,Norte,3,False,n abaixo do mínimo,0,0,,
 AP,Norte,2,False,n abaixo do mínimo,0,0,,
-BA,Nordeste,18,True,,0,0,-0.07327141382868939,0.0625
+BA,Nordeste,18,True,,0,0,-0.08152734778121777,0.0625
 CE,Nordeste,8,True,,0,0,-0.1666666666666667,0.027777777777777776
 DF,Centro-Oeste,1,False,n abaixo do mínimo; população sem variância; excesso sem variância,0,0,,
-ES,Sudeste,9,True,,0,0,-0.6499999999999997,0.03125
-GO,Centro-Oeste,15,True,,0,0,-0.4749999999999999,0.052083333333333336
+ES,Sudeste,9,True,,0,0,-0.7833333333333331,0.03125
+GO,Centro-Oeste,15,True,,0,0,-0.48928571428571427,0.052083333333333336
 MA,Nordeste,10,True,,0,0,-0.24848484848484845,0.034722222222222224
-MG,Sudeste,34,True,,0,0,-0.12666157372039727,0.11805555555555555
+MG,Sudeste,34,True,,0,0,-0.11504965622612683,0.11805555555555555
 MS,Centro-Oeste,3,False,n abaixo do mínimo,0,0,,
 MT,Centro-Oeste,6,True,,0,0,-0.8285714285714284,0.020833333333333332
-PA,Norte,15,True,,0,0,0.2571428571428572,0.052083333333333336
+PA,Norte,15,True,,0,0,0.2571428571428571,0.052083333333333336
 PB,Nordeste,4,False,n abaixo do mínimo,0,0,,
 PE,Nordeste,12,True,,0,0,0.05594405594405591,0.041666666666666664
 PI,Nordeste,2,False,n abaixo do mínimo,0,0,,
-PR,Sul,22,True,,0,0,0.09881422924901183,0.0763888888888889
-RJ,Sudeste,28,True,,0,0,0.07279693486590036,0.09722222222222222
+PR,Sul,22,True,,0,0,0.11801242236024842,0.0763888888888889
+RJ,Sudeste,28,True,,0,0,0.0749863163656267,0.09722222222222222
 RN,Nordeste,4,False,n abaixo do mínimo,0,0,,
 RO,Norte,2,False,n abaixo do mínimo,0,0,,
 RR,Norte,1,False,n abaixo do mínimo; população sem variância; excesso sem variância,0,0,,
-RS,Sul,19,True,,0,0,0.13684210526315788,0.06597222222222222
-SC,Sul,14,True,,0,0,0.03736263736263732,0.04861111111111111
+RS,Sul,19,True,,0,0,0.15263157894736842,0.06597222222222222
+SC,Sul,14,True,,0,0,0.0593406593406593,0.04861111111111111
 SE,Nordeste,4,False,n abaixo do mínimo,0,0,,
-SP,Sudeste,78,True,,1,0,0.07232054224744171,0.2708333333333333
+SP,Sudeste,78,True,,1,0,0.07012019702081904,0.2708333333333333
 TO,Norte,2,False,n abaixo do mínimo,0,0,,
