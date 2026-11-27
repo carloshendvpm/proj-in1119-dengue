@@ -4,9 +4,9 @@
   "observado_mediana_inc": 3502.88960291,
   "modelos": {
     "ridge": {
-      "previsto_mediana_inc": 306.7147189683349,
-      "mediana_excesso_log": 2.174773646905659,
-      "excesso_positivo": 311,
+      "previsto_mediana_inc": 341.9635969419902,
+      "mediana_excesso_log": 2.0881677295888377,
+      "excesso_positivo": 310,
       "truncamentos": 0
     },
     "mediana": {
@@ -16,8 +16,8 @@
       "truncamentos": 0
     },
     "gradient_boosting": {
-      "previsto_mediana_inc": 378.9233096644095,
-      "mediana_excesso_log": 2.1352109132632426,
+      "previsto_mediana_inc": 400.3348975758336,
+      "mediana_excesso_log": 2.0611456145971214,
       "excesso_positivo": 311,
       "truncamentos": 0
     }

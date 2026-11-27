@@ -19,6 +19,7 @@ sys.path.insert(0, str(E3_DIR))
 import e3
 
 YEAR = 2024
+TRAIN_ROWS = 319 * (YEAR - 2013) - 9  # alvos de 2013 a 2023, menos os 9 do ES 2021 (lacuna da fonte)
 MAIN_MODEL = "ridge"
 MODES = (MAIN_MODEL, "mediana", "gradient_boosting")
 MODEL_METRICS = ("previsto_log_bruto", "previsto_log", "previsto_inc",
@@ -50,17 +51,20 @@ def fit_approved(history, geo, year):
     """Mesma implementação de E3, ampliada para o corte fixo de E4."""
     e3.require(history.shape == (len(geo), year - e3.FIRST), "Entram apenas anos anteriores ao alvo")
     train_years = range(e3.FIRST_TRAIN, year)
-    train = np.concatenate([e3.features(history, t) for t in train_years])
+    train = np.concatenate([e3.features(history, geo, t) for t in train_years])
     labels = np.log1p(history[:, e3.FIRST_TRAIN - e3.FIRST:]).T.ravel()
-    external = e3.features(history, year)
-    train_g, test_g, categories = e3.encode_geography(np.tile(geo, (len(train_years), 1)), geo)
+    observed = np.isfinite(labels)  # lacuna da fonte nunca é alvo de treino
+    train, labels = train[observed], labels[observed]
+    external = e3.features(history, geo, year)
+    train_g, test_g, categories = e3.encode_geography(np.tile(geo, (len(train_years), 1))[observed], geo)
     scaler = e3.StandardScaler().fit(train)
     bundle = {"numericos_treino": train, "numericos_externos": external, "rotulos": labels,
+              "linhas_observadas": observed,
               "ridge_treino": np.column_stack((scaler.transform(train), train_g)),
               "ridge_externo": np.column_stack((scaler.transform(external), test_g)),
               "boost_treino": np.column_stack((train, train_g)),
               "boost_externo": np.column_stack((external, test_g)),
-              "mediana_bruta": np.median(history, axis=1), "maximo_bruto": np.max(history, axis=1),
+              "mediana_bruta": np.nanmedian(history, axis=1), "maximo_bruto": np.nanmax(history, axis=1),
               "centro": scaler.mean_, "escala": scaler.scale_, "categorias": categories}
     ridge = e3.Ridge(**e3.RIDGE).fit(bundle["ridge_treino"], labels)
     boosting = e3.GradientBoostingRegressor(**e3.BOOST).fit(bundle["boost_treino"], labels)
@@ -158,12 +162,15 @@ def checks_after_join(codes, geo, history, observed, bundle, predictions, config
         results[name] = same_predictions(predictions, forecast)
 
     # Sondagem por linha: inspeciona o alvo do treino sem usar o valor futuro como preditor.
-    controls = 0
-    for t in range(e3.FIRST_TRAIN, YEAR):
-        index = (t - e3.FIRST_TRAIN) * len(codes)
+    controls = start = 0
+    for k, t in enumerate(range(e3.FIRST_TRAIN, YEAR)):
+        keep = bundle["linhas_observadas"][k * len(codes):(k + 1) * len(codes)]  # sem as lacunas da fonte
         altered = e3.perturb(history, t)
-        np.testing.assert_array_equal(bundle["numericos_treino"][index:index+len(codes)], e3.features(altered, t))
-        controls += int(np.count_nonzero(altered.max(axis=1) != history.max(axis=1)))
+        np.testing.assert_array_equal(bundle["numericos_treino"][start:start + keep.sum()],
+                                      e3.features(altered, geo, t)[keep])
+        changed_max = np.nanmax(altered, axis=1) != np.nanmax(history, axis=1)
+        controls += int(np.count_nonzero(changed_max[keep]))
+        start += int(keep.sum())
     e3.require(controls == len(bundle["rotulos"]), "Sondagem por linha incompleta")
 
     shifted = {c: (*observed[c][:2], float(x)) for c, x in zip(codes, perturbed, strict=True)}
@@ -223,7 +230,7 @@ def main():
         print("OK paridade de matrizes e previsões com o código aprovado de E3 no corte de 2023", flush=True)
 
         bundle, predictions = forecast_2024(history, geo)
-        e3.require(len(bundle["rotulos"]) == 3509 and len(codes) == 319, "Treino ou recorte E4 divergente")
+        e3.require(len(bundle["rotulos"]) == TRAIN_ROWS and len(codes) == 319, "Treino ou recorte E4 divergente")
         seal = {m: e3.sha(np.asarray(predictions[m], dtype="<f8").tobytes()) for m in MODES}
         print("OK 957 previsões congeladas a partir de 2010–2023, antes de carregar o observado", flush=True)
         observed, weeks = load_observed(codes, geo, inputs)
@@ -236,7 +243,7 @@ def main():
     path = out / "tabela_2024.csv"
     e3.csv_write(path, rows)
     proof = {"ajuste": {"janela_dados": [2010, 2023], "alvos_supervisionados": [2013, 2023],
-                        "linhas_por_modelo_supervisionado": 3509, "previsoes": 957,
+                        "linhas_por_modelo_supervisionado": TRAIN_ROWS, "previsoes": 957,
                         "sha256_previsoes_brutas_antes_da_juncao": seal,
                         "paridade_com_e3_2023_max_abs_log": parity},
              "observado_pos_previsao": {"municipios": len(observed), "pares_municipio_semana": weeks},
