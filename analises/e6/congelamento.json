@@ -1,21 +1,21 @@
 {
-  "revisao": "02449f9da076c7a18888ea5fc07798998323e5db",
+  "revisao": "5896d7fcf260ffe98958e8960456069766473d14",
   "insumos": {
-    "analises/e4/tabela_2024.csv": "15a343c9debecc402095aef7a9b14e3130d40a330a9b88579011c98efe618cd5",
-    "analises/e4/SHA256SUMS": "76204227e3d05981ffa43c0c2fa88bb0b5558efcbb0df8ed89aa5043977f4836",
-    "analises/e3/validacao_temporal.csv": "17927961ea97f81ae22defd8a22aaf1d1a52e9f8a705d7bd9015710c85672a63",
+    "analises/e4/tabela_2024.csv": "4b1eb37cac0ecf6b1e5dc3b1a042a27097709cc533c55818845bd19ca122cc8f",
+    "analises/e4/SHA256SUMS": "7144d788d2e1f17c7e3aa3a3af5ff1e90358b3f43c7ad19e5ae32a985957adaf",
+    "analises/e3/validacao_temporal.csv": "199de0ae6de2d35632098ae1c45c532ac8eb2ed6be39d9678fc34bd9ec1536c1",
     "analises/e3/requirements.lock": "695d03d0c52b57471d78fec0264d2f7df1fc33649fa59c563f8d54ff5269ded0",
-    "analises/e3/SHA256SUMS": "af4b3f9216fa48e213f2fd428bfefefe71c5ac66cae04952cdd2cfaca1faa6d2",
-    "analises/e5/SHA256SUMS": "19be57691fb5f41f61c41989010a5970557c70cd838d39ca1e33809d65c423ea",
-    "analises/e5/congelamento.json": "af4bae0fdf4b135a5d7c950ea264690903bc516f6368c347fc3dd95e1e30ba96"
+    "analises/e3/SHA256SUMS": "f9102dae9da483c19816750ac805b23ae02c15671ee1f3462b4a6ca8e97f41e1",
+    "analises/e5/SHA256SUMS": "daf8689025e7e8ebe97a7bdec4952cc6b0ca7c8eeb610c01ee7cd021dc8ea761",
+    "analises/e5/congelamento.json": "a59583225520ad63155e3dae72bb92479476cf7aab7a7bc59c587b2b77d52e75"
   },
   "anual_git": {
     "comando": [
       "git",
       "show",
-      "02449f9da076c7a18888ea5fc07798998323e5db:dados/processed/incidencia_anual.csv"
+      "5896d7fcf260ffe98958e8960456069766473d14:dados/processed/incidencia_anual.csv"
     ],
-    "sha256": "a1138f64734649bf3426ab700d567aeea28c5b5833b3d62963bc517ead2b55c4"
+    "sha256": "d27ba2b1ff6db902daebf15d768772f59da676bebb2b878fb772874a61a3c24e"
   },
   "ids": [
     0,
@@ -23,7 +23,9 @@
     2,
     3,
     4,
-    6
+    6,
+    10,
+    11
   ],
   "principal": "ridge",
   "anos_erro": [
@@ -63,7 +65,9 @@
     "H4": [
       1,
       2,
-      3
+      3,
+      10,
+      11
     ],
     "H5": [
       6
@@ -101,5 +105,6 @@
   },
   "H3_intersecao": "se elegibilidade mudar, comparar classe e margem no conjunto comum (mínimo de 2 regiões), preservando os efeitos integrais em separado",
   "regra_consolidacao": "sensível se houver violação observável; senão indeterminado se faltar cenário/apoio; caso contrário estável; H1 diagnóstica sem rótulo",
-  "regra_bootstrap": "estratos e pesos fixos por cenário; grupo vazio invalida; n original mínimo não é reaplicado a uma réplica; estatísticas indefinidas não contam"
+  "regra_bootstrap": "estratos e pesos fixos por cenário; grupo vazio invalida; n original mínimo não é reaplicado a uma réplica; estatísticas indefinidas não contam",
+  "revisao_protocolo": "Recongelado em 2026-11-27 com E5: base com a lacuna do ES 2021 tratada (13 anos de histórico e 4 anos de erro típico no ES), temperatura 2010–2022 na H4 como segundo efeito e cenários 10 e 11 com a temperatura de 2010–2015 e de 2016–2019 (mesma amostra de 301 municípios)."
 }

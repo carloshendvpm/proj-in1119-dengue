@@ -39,8 +39,8 @@ def main():
     conclusions=rows(HERE/"conclusoes.csv")
     effects={(r["cenario"],r["id"]):r for r in rows(HERE/"efeitos.csv")}
     allsc={i:rows(HERE/f"cenarios/{i}.csv") for i in freeze["ids"]}
-    assert {i for i in allsc}=={0,1,2,3,4,6}
-    assert len(matrix)==len({(r["hipotese"],r["cenario"]) for r in matrix})==30
+    assert {i for i in allsc}=={0,1,2,3,4,6,10,11}
+    assert len(matrix)==len({(r["hipotese"],r["cenario"]) for r in matrix})==5*8
     assert all(len({r["codigo_ibge"] for r in tab})==len(tab)==319 for tab in allsc.values())
     source={r["codigo_ibge"]:r for r in rows(ROOT/"analises/e4/tabela_2024.csv")}
     errors=defaultdict(list)
@@ -51,8 +51,13 @@ def main():
     annual=subprocess.run(freeze["anual_git"]["comando"],cwd=ROOT,capture_output=True,check=True)
     print("Comando Git:",*annual.args,"| código:",annual.returncode)
     for row in csv.DictReader(io.StringIO(annual.stdout.decode())):
-        if 2010<=int(row["ano_epi"])<=2023:
+        if 2010<=int(row["ano_epi"])<=2023 and row["lacuna_fonte"]!="True":  # ES 2021 fora
             hist[row["codigo_ibge"]].append(float(row["incidencia_anual"]))
+    gaps={c for c,_ in json.loads((ROOT/"analises/e3/manifesto.json").read_text())["lacunas_fonte"]}
+    e5_freeze=json.loads((ROOT/"analises/e5/congelamento.json").read_text())
+    clima=subprocess.run(e5_freeze["clima_git"]["comando"],cwd=ROOT,capture_output=True,check=True).stdout
+    climate={r["codigo_ibge"]:r for r in csv.DictReader(io.StringIO(clima.decode()))}
+    period={0:"temp_hist",10:"temp_2010_2015",11:"temp_2016_2019"}
     n_floor=0
     for i,tab in allsc.items():
         for row in tab:
@@ -61,7 +66,9 @@ def main():
             assert (row["regiao"],row["uf"],row["pop2022"])==(raw["regiao"],raw["uf"],raw["pop2022"])
             assert row["nivel_historico"]==(raw["nivel_historico"] if i!=4 else (
                 "baixa" if median(hist[c])<diag["tercis"][0] else "media" if median(hist[c])<diag["tercis"][1] else "alta"))
-            assert len(hist[c])==14 and len(errors[c])==5
+            assert len(hist[c])==14-(c in gaps) and len(errors[c])==5-(c in gaps)
+            expected_temp=climate[c][period.get(i,"temp_hist")] if climate[c]["clima_suficiente"]=="True" else ""
+            assert (row["temp_hist"]=="" and expected_temp=="") or close(row["temp_hist"],expected_temp)
             column={1:"mediana",2:"gradient_boosting"}.get(i,"ridge")
             x=float(raw[f"excesso_log_{column}"])
             if i==3:
@@ -101,6 +108,10 @@ def main():
             assert int(item["G_min_componente"])==min(g for _,_,g in parts)
         elif id_=="H4_rho":
             assert close(e,stats.spearmanr([int(r["pop2022"]) for r in tab],z).statistic)
+        elif id_=="H4_rho_temp":
+            pairs=[(float(r["temp_hist"]),x) for r,x in zip(tab,z) if r["temp_hist"]]
+            assert len(pairs)==int(item["n"])==301
+            assert close(e,stats.spearmanr(*zip(*pairs)).statistic)
         elif id_=="H5_V":
             contingency=[[sum(r["regiao"]==g and int(r["recorde"])==j for r in tab) for j in (0,1)] for g in regs]
             assert close(e,math.sqrt(stats.chi2_contingency(contingency,correction=False).statistic/319))
@@ -122,7 +133,7 @@ def main():
     for name,digest in manifest["saidas_sha256"].items():
         assert sha(HERE/name)==digest
     assert ElementTree.parse(HERE/"h1_qq.svg").getroot().tag.endswith("svg")
-    print("OK chaves, transformações, efeitos, regra de IC, 30 células e classificações.",flush=True)
+    print("OK chaves, transformações, efeitos, regra de IC, 40 células e classificações.",flush=True)
     with tempfile.TemporaryDirectory(dir=HERE,prefix=".reexecucao-") as folder:
         cmd=[sys.executable,"-B",str(HERE/"e6.py"),"--saida",folder]
         run=subprocess.run(cmd,capture_output=True,text=True)

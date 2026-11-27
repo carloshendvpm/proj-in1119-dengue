@@ -43,6 +43,18 @@
       "Norte",
       "Sudeste",
       "Sul"
+    ],
+    "10": [
+      "Nordeste",
+      "Norte",
+      "Sudeste",
+      "Sul"
+    ],
+    "11": [
+      "Nordeste",
+      "Norte",
+      "Sudeste",
+      "Sul"
     ]
   },
   "regioes_comuns_0_4": [
@@ -80,6 +92,16 @@
       "n_CO_menor_5": 28,
       "H2_validas_n_CO_menor_5": null,
       "H4_CO_indefinidas_n_CO_menor_5": null
+    },
+    "10": {
+      "n_CO_menor_5": 28,
+      "H2_validas_n_CO_menor_5": null,
+      "H4_CO_indefinidas_n_CO_menor_5": 28
+    },
+    "11": {
+      "n_CO_menor_5": 28,
+      "H2_validas_n_CO_menor_5": null,
+      "H4_CO_indefinidas_n_CO_menor_5": 28
     },
     "0_comum": {
       "n_CO_menor_5": 28,
