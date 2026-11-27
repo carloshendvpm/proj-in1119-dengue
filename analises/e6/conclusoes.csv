@@ -1,0 +1,6 @@
+hipotese,classificacao,cenarios_autorizados,criterio
+H1,diagnóstica,1|2|3,momentos e Q–Q; sem rótulo de estabilidade
+H2,sensível,1|2|3,efeito principal e contraste Sul quando aplicável
+H3,sensível,1|2|3|4,efeito principal e contraste Sul quando aplicável
+H4,sensível,1|2|3,efeito principal e contraste Sul quando aplicável
+H5,estável no conjunto avaliado,6,efeito principal e contraste Sul quando aplicável

@@ -1,0 +1,105 @@
+{
+  "revisao": "02449f9da076c7a18888ea5fc07798998323e5db",
+  "insumos": {
+    "analises/e4/tabela_2024.csv": "15a343c9debecc402095aef7a9b14e3130d40a330a9b88579011c98efe618cd5",
+    "analises/e4/SHA256SUMS": "76204227e3d05981ffa43c0c2fa88bb0b5558efcbb0df8ed89aa5043977f4836",
+    "analises/e3/validacao_temporal.csv": "17927961ea97f81ae22defd8a22aaf1d1a52e9f8a705d7bd9015710c85672a63",
+    "analises/e3/requirements.lock": "695d03d0c52b57471d78fec0264d2f7df1fc33649fa59c563f8d54ff5269ded0",
+    "analises/e3/SHA256SUMS": "af4b3f9216fa48e213f2fd428bfefefe71c5ac66cae04952cdd2cfaca1faa6d2",
+    "analises/e5/SHA256SUMS": "19be57691fb5f41f61c41989010a5970557c70cd838d39ca1e33809d65c423ea",
+    "analises/e5/congelamento.json": "af4bae0fdf4b135a5d7c950ea264690903bc516f6368c347fc3dd95e1e30ba96"
+  },
+  "anual_git": {
+    "comando": [
+      "git",
+      "show",
+      "02449f9da076c7a18888ea5fc07798998323e5db:dados/processed/incidencia_anual.csv"
+    ],
+    "sha256": "a1138f64734649bf3426ab700d567aeea28c5b5833b3d62963bc517ead2b55c4"
+  },
+  "ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6
+  ],
+  "principal": "ridge",
+  "anos_erro": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "historico": [
+    2010,
+    2023
+  ],
+  "piso_log": 0.1,
+  "tercis": [
+    0.3333333333333333,
+    0.6666666666666666
+  ],
+  "registro_estrito": true,
+  "aplicabilidade": {
+    "H1": [
+      1,
+      2,
+      3
+    ],
+    "H2": [
+      1,
+      2,
+      3
+    ],
+    "H3": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "H4": [
+      1,
+      2,
+      3
+    ],
+    "H5": [
+      6
+    ]
+  },
+  "margens": {
+    "zona_delta_rho": 0.05,
+    "margem_delta_rho": 0.1,
+    "zona_pp": 5,
+    "margem_pp": 10,
+    "bandas_omnibus": [
+      0.05,
+      0.15
+    ],
+    "margem_omnibus": 0.1,
+    "zona_H2_UF_log": 0.1
+  },
+  "bootstrap": {
+    "B": 4999,
+    "q": [
+      0.025,
+      0.975
+    ],
+    "validas_min": 0.95,
+    "ufa_min": 3,
+    "alerta_G_menor_que": 10,
+    "fluxo": 1
+  },
+  "semente": 221119,
+  "fluxo_cenario_compartilhado": 0,
+  "threads": 1,
+  "apoio": {
+    "H2_c3": "somente direção: zero neutro na escala padronizada; base usa zona em log",
+    "demais": "ver orientação municipal versus UF e eventual inversão frente ao apoio da base; sem comparar magnitude entre estimandos"
+  },
+  "H3_intersecao": "se elegibilidade mudar, comparar classe e margem no conjunto comum (mínimo de 2 regiões), preservando os efeitos integrais em separado",
+  "regra_consolidacao": "sensível se houver violação observável; senão indeterminado se faltar cenário/apoio; caso contrário estável; H1 diagnóstica sem rótulo",
+  "regra_bootstrap": "estratos e pesos fixos por cenário; grupo vazio invalida; n original mínimo não é reaplicado a uma réplica; estatísticas indefinidas não contam"
+}

@@ -1,0 +1,202 @@
+{
+  "id_configuracao": "e3-25737bef7d3ed18e",
+  "configuracao": {
+    "revisao_dados": "02449f9da076c7a18888ea5fc07798998323e5db",
+    "especificacao_sha256": "ec3ffe9eea4886e0c788064ba302657b359cffbcc62fd1f69758e219c7753f96",
+    "periodo_e3": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "inicio_historico": 2010,
+    "primeiro_alvo_treino": 2013,
+    "faixas_D02": [
+      100,
+      300
+    ],
+    "desempate": [
+      "mediana",
+      "ridge",
+      "gradient_boosting"
+    ],
+    "tol_medAE": 1e-10,
+    "semente": 221119,
+    "ridge": {
+      "alpha": 10.0,
+      "fit_intercept": true,
+      "solver": "svd",
+      "positive": false
+    },
+    "gradient_boosting": {
+      "loss": "squared_error",
+      "n_estimators": 200,
+      "learning_rate": 0.05,
+      "subsample": 1.0,
+      "criterion": "friedman_mse",
+      "max_depth": 2,
+      "min_samples_split": 2,
+      "min_samples_leaf": 20,
+      "min_weight_fraction_leaf": 0.0,
+      "max_features": null,
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0.0,
+      "init": null,
+      "n_iter_no_change": null,
+      "ccp_alpha": 0.0,
+      "warm_start": false,
+      "random_state": 221119
+    },
+    "lock_sha256": "695d03d0c52b57471d78fec0264d2f7df1fc33649fa59c563f8d54ff5269ded0"
+  },
+  "ambiente": {
+    "python": "3.12.16",
+    "sistema": "macOS-27.2.1-arm64-arm-64bit",
+    "uv": "uv 0.13.8 (Homebrew 2026-11-12 aarch64-apple-darwin)",
+    "dependencias": {
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.7.2",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0"
+    },
+    "bibliotecas_detectadas": [
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libomp",
+        "filepath": "analises/.uv-cache/archive-v0/q3Hg63lHVHD-CIhR/lib/python3.12/site-packages/sklearn/.dylibs/libomp.dylib",
+        "version": null
+      }
+    ],
+    "threads_configurados": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1"
+    },
+    "numpy_blas_lapack": {
+      "blas": {
+        "name": "accelerate",
+        "found": true,
+        "version": "unknown",
+        "detection method": "system",
+        "include directory": "unknown",
+        "lib directory": "unknown",
+        "openblas configuration": "unknown",
+        "pc file directory": "unknown"
+      },
+      "lapack": {
+        "name": "accelerate",
+        "found": true,
+        "version": "unknown",
+        "detection method": "system",
+        "include directory": "unknown",
+        "lib directory": "unknown",
+        "openblas configuration": "unknown",
+        "pc file directory": "unknown"
+      }
+    },
+    "scipy_build": {
+      "blas": {
+        "name": "Accelerate",
+        "found": true,
+        "version": "unknown",
+        "detection method": "extraframeworks",
+        "include directory": "unknown",
+        "lib directory": "unknown",
+        "openblas configuration": "unknown",
+        "pc file directory": "unknown",
+        "has ilp64": false,
+        "cython blas ilp64": false
+      },
+      "lapack": {
+        "name": "Accelerate",
+        "found": true,
+        "version": "unknown",
+        "detection method": "extraframeworks",
+        "include directory": "unknown",
+        "lib directory": "unknown",
+        "openblas configuration": "unknown",
+        "pc file directory": "unknown",
+        "has ilp64": false
+      },
+      "pybind11": {
+        "name": "pybind11",
+        "version": "3.0.4",
+        "detection method": "config-tool",
+        "include directory": "unknown"
+      }
+    },
+    "pythonhashseed": "221119"
+  },
+  "codigo_sha256": {
+    "e3.py": "0f28e095c53d89285fd330e6915ce66ae9a93202ec358edcb49d8b323ac12fa8",
+    "diagnosticos.py": "23396cfe4ecbbd9e064f82113ee8e947cc9892eafbd05b8716f93e5a79ec1db9",
+    "test_e3.py": "7bcf7c53fe7ec5ffc0c3cbf0559345288c974afb349d4642486c0e60077e39ce",
+    "conferir.py": "1e453eba6722caec18eaa3e8720ba032839b962dd8468943244183e3ca825049",
+    "requirements.lock": "695d03d0c52b57471d78fec0264d2f7df1fc33649fa59c563f8d54ff5269ded0",
+    "rodar.sh": "f50db17d315605c512286197b241e8b20351cd4d2bbc715a615963cda48a842a"
+  },
+  "entradas": {
+    "dados/processed/municipios_caracteristicas.csv": {
+      "sha256": "c98f70e11356e4d66ee360cd9e188a69bc2bcd2d0f6566b68d84fe3aefb4fbcd",
+      "comando": [
+        "git",
+        "show",
+        "02449f9da076c7a18888ea5fc07798998323e5db:dados/processed/municipios_caracteristicas.csv"
+      ],
+      "retorno": 0
+    },
+    "dados/processed/incidencia_anual.csv": {
+      "sha256": "a1138f64734649bf3426ab700d567aeea28c5b5833b3d62963bc517ead2b55c4",
+      "comando": [
+        "git",
+        "show",
+        "02449f9da076c7a18888ea5fc07798998323e5db:dados/processed/incidencia_anual.csv"
+      ],
+      "retorno": 0
+    },
+    "dados/processed/semanal_inc.csv": {
+      "sha256": "7d61f826c9d9bc5142649c7d8b662cee3cbcbb0db2454692c141902c7c1a0aae",
+      "comando": [
+        "git",
+        "show",
+        "02449f9da076c7a18888ea5fc07798998323e5db:dados/processed/semanal_inc.csv"
+      ],
+      "retorno": 0
+    }
+  },
+  "quantidades": {
+    "municipios": 319,
+    "municipio_anos": 4466,
+    "municipio_semanas": 232870
+  },
+  "protegidos_antes": {
+    "arvore_dados_git": "647fc1042a69bf808266cc22acfe2dfef4c77a73",
+    "arquivos_sha256": {
+      "analises/e3/metodo.md": "ec3ffe9eea4886e0c788064ba302657b359cffbcc62fd1f69758e219c7753f96",
+      "dados/processed/SHA256SUMS": "638189b92a968d7f61ee5382072b900232a45e88463346de3bd5ed91bb6e7a82"
+    }
+  },
+  "protegidos_depois": {
+    "arvore_dados_git": "647fc1042a69bf808266cc22acfe2dfef4c77a73",
+    "arquivos_sha256": {
+      "analises/e3/metodo.md": "ec3ffe9eea4886e0c788064ba302657b359cffbcc62fd1f69758e219c7753f96",
+      "dados/processed/SHA256SUMS": "638189b92a968d7f61ee5382072b900232a45e88463346de3bd5ed91bb6e7a82"
+    }
+  },
+  "arquivos_sha256": {
+    "validacao_temporal.csv": "17927961ea97f81ae22defd8a22aaf1d1a52e9f8a705d7bd9015710c85672a63",
+    "selecao.json": "b1742d812d9d6722d91634fc6ca83d78d37a08b020cb33126983086523f14f7d",
+    "invariancia.json": "90a0f592b02b7fb3773ce23e8250513db542438f28e4d10ccf16cad3f17f875e",
+    "calibracao.csv": "9ac4bf920a170bea04391f11521ff4a8e00caa3f9545fdef0534a62f4aa28190",
+    "alertas_calibracao.csv": "665fb6dfab15fdaa3e36a0d1bfcca199b9b62a231a7acd15519ab4decd03b2ca",
+    "observado_previsto.svg": "48963b082e136280b991ebf2ca3c3cd0f8a03c0f42c3db78a67b7d8b4d875857",
+    "erro_anual_por_grupo.svg": "ec5637af47713d672400c6c37c08dd5d3a392c356d50b279cf60fa0f19ba16e8"
+  }
+}

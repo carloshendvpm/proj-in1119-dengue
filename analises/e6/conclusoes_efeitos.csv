@@ -1,0 +1,7 @@
+hipotese,id,classificacao,obrigatorios,estaveis,sensiveis,indeterminados
+H2,H2_epsilon2,sensível,3,1,2,0
+H2,H2_delta_Sul__demais,sensível,3,0,3,0
+H3,H3_delta_V,sensível,4,1,3,0
+H4,H4_rho,sensível,3,1,2,0
+H5,H5_V,estável no conjunto avaliado,1,1,0,0
+H5,H5_diff_pp_Sul__demais,estável no conjunto avaliado,1,1,0,0

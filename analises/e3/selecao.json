@@ -1,0 +1,45 @@
+{
+  "candidato": "ridge",
+  "medae_agrupado": {
+    "mediana": 0.9907432924882791,
+    "ridge": 0.928770672203026,
+    "gradient_boosting": 0.929196947333252
+  },
+  "medae_por_ano": {
+    "2019": {
+      "mediana": 0.8983549844020944,
+      "ridge": 0.8227382137106147,
+      "gradient_boosting": 0.9214789044320435
+    },
+    "2020": {
+      "mediana": 0.8379463342804296,
+      "ridge": 0.8928653189795179,
+      "gradient_boosting": 0.8348711666150894
+    },
+    "2021": {
+      "mediana": 1.0335002727758398,
+      "ridge": 0.8764039533396617,
+      "gradient_boosting": 0.8955933227453543
+    },
+    "2022": {
+      "mediana": 1.1050224762152396,
+      "ridge": 1.134028375478259,
+      "gradient_boosting": 1.1305114500338367
+    },
+    "2023": {
+      "mediana": 1.1291041456989546,
+      "ridge": 0.8957334786675144,
+      "gradient_boosting": 0.9015109173423639
+    }
+  },
+  "pares_por_candidato": 1595,
+  "tol": 1e-10,
+  "equivalentes_ao_minimo_em_ordem": [
+    "ridge"
+  ],
+  "truncamentos": {
+    "mediana": 0,
+    "ridge": 0,
+    "gradient_boosting": 0
+  }
+}

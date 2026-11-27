@@ -5,3 +5,12 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 Proposta_Projeto_v4.pdf
+
+# Ambientes e saídas locais de reprodução
+.uv-cache/
+.uv-python/
+reproducao/
+
+# Arquivos da apresentação privada
+/apresentacao/
+/in1119-dengue.pptx

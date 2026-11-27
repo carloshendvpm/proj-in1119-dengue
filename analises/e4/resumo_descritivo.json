@@ -1,0 +1,25 @@
+{
+  "municipios": 319,
+  "recordes_estritos": 202,
+  "observado_mediana_inc": 3502.88960291,
+  "modelos": {
+    "ridge": {
+      "previsto_mediana_inc": 306.7147189683349,
+      "mediana_excesso_log": 2.174773646905659,
+      "excesso_positivo": 311,
+      "truncamentos": 0
+    },
+    "mediana": {
+      "previsto_mediana_inc": 296.85303835149995,
+      "mediana_excesso_log": 2.3031866014125217,
+      "excesso_positivo": 308,
+      "truncamentos": 0
+    },
+    "gradient_boosting": {
+      "previsto_mediana_inc": 378.9233096644095,
+      "mediana_excesso_log": 2.1352109132632426,
+      "excesso_positivo": 311,
+      "truncamentos": 0
+    }
+  }
+}

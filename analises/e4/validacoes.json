@@ -1,0 +1,49 @@
+{
+  "ajuste": {
+    "janela_dados": [
+      2010,
+      2023
+    ],
+    "alvos_supervisionados": [
+      2013,
+      2023
+    ],
+    "linhas_por_modelo_supervisionado": 3509,
+    "previsoes": 957,
+    "sha256_previsoes_brutas_antes_da_juncao": {
+      "ridge": "1d0a6347f8d6fa1985b3ab19d5171ceefce3f38e433a7d541c07c37ab738df0d",
+      "mediana": "aa422abc6b8a69c116b8995f4726088091378fa5812a0a2f9a0f7b1902cb7dca",
+      "gradient_boosting": "3e8d3a61cb5d0a7e60267c5b103fb960ecacdabf0cfebd6f2356c0313919e528"
+    },
+    "paridade_com_e3_2023_max_abs_log": {
+      "ridge": 0.0,
+      "mediana": 0.0,
+      "gradient_boosting": 0.0
+    }
+  },
+  "observado_pos_previsao": {
+    "municipios": 319,
+    "pares_municipio_semana": 16588
+  },
+  "invariancia": {
+    "diferenca_maxima_previsao_log": {
+      "com_coluna_2024": {
+        "ridge": 0.0,
+        "mediana": 0.0,
+        "gradient_boosting": 0.0
+      },
+      "com_coluna_2024_perturbada": {
+        "ridge": 0.0,
+        "mediana": 0.0,
+        "gradient_boosting": 0.0
+      }
+    },
+    "matrizes_identicas": true,
+    "linhas_treino_sondadas": 3509,
+    "excessos_alterados_pela_sondagem": {
+      "ridge": 319,
+      "mediana": 319,
+      "gradient_boosting": 319
+    }
+  }
+}

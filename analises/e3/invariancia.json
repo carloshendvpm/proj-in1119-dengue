@@ -1,0 +1,92 @@
+[
+  {
+    "ano": 2019,
+    "linhas_por_corte": 1914,
+    "linhas_externas": 319,
+    "controle_negativo_detectado": 1914,
+    "maior_diferenca_previsao_log": {
+      "perturbado": {
+        "mediana": 0.0,
+        "ridge": 0.0,
+        "gradient_boosting": 0.0
+      },
+      "sem_alvo_externo": {
+        "mediana": 0.0,
+        "ridge": 0.0,
+        "gradient_boosting": 0.0
+      }
+    }
+  },
+  {
+    "ano": 2020,
+    "linhas_por_corte": 2233,
+    "linhas_externas": 319,
+    "controle_negativo_detectado": 2233,
+    "maior_diferenca_previsao_log": {
+      "perturbado": {
+        "mediana": 0.0,
+        "ridge": 0.0,
+        "gradient_boosting": 0.0
+      },
+      "sem_alvo_externo": {
+        "mediana": 0.0,
+        "ridge": 0.0,
+        "gradient_boosting": 0.0
+      }
+    }
+  },
+  {
+    "ano": 2021,
+    "linhas_por_corte": 2552,
+    "linhas_externas": 319,
+    "controle_negativo_detectado": 2552,
+    "maior_diferenca_previsao_log": {
+      "perturbado": {
+        "mediana": 0.0,
+        "ridge": 0.0,
+        "gradient_boosting": 0.0
+      },
+      "sem_alvo_externo": {
+        "mediana": 0.0,
+        "ridge": 0.0,
+        "gradient_boosting": 0.0
+      }
+    }
+  },
+  {
+    "ano": 2022,
+    "linhas_por_corte": 2871,
+    "linhas_externas": 319,
+    "controle_negativo_detectado": 2871,
+    "maior_diferenca_previsao_log": {
+      "perturbado": {
+        "mediana": 0.0,
+        "ridge": 0.0,
+        "gradient_boosting": 0.0
+      },
+      "sem_alvo_externo": {
+        "mediana": 0.0,
+        "ridge": 0.0,
+        "gradient_boosting": 0.0
+      }
+    }
+  },
+  {
+    "ano": 2023,
+    "linhas_por_corte": 3190,
+    "linhas_externas": 319,
+    "controle_negativo_detectado": 3190,
+    "maior_diferenca_previsao_log": {
+      "perturbado": {
+        "mediana": 0.0,
+        "ridge": 0.0,
+        "gradient_boosting": 0.0
+      },
+      "sem_alvo_externo": {
+        "mediana": 0.0,
+        "ridge": 0.0,
+        "gradient_boosting": 0.0
+      }
+    }
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "revisao": "02449f9da076c7a18888ea5fc07798998323e5db",
+  "threads_configurados": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  },
+  "runtime_reportado": [],
+  "python": "3.12.16",
+  "dependencias": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "insumos": {
+    "analises/e4/tabela_2024.csv": "15a343c9debecc402095aef7a9b14e3130d40a330a9b88579011c98efe618cd5",
+    "analises/e4/SHA256SUMS": "76204227e3d05981ffa43c0c2fa88bb0b5558efcbb0df8ed89aa5043977f4836",
+    "analises/e3/validacao_temporal.csv": "17927961ea97f81ae22defd8a22aaf1d1a52e9f8a705d7bd9015710c85672a63",
+    "analises/e3/requirements.lock": "695d03d0c52b57471d78fec0264d2f7df1fc33649fa59c563f8d54ff5269ded0",
+    "analises/e3/SHA256SUMS": "af4b3f9216fa48e213f2fd428bfefefe71c5ac66cae04952cdd2cfaca1faa6d2",
+    "analises/e5/SHA256SUMS": "19be57691fb5f41f61c41989010a5970557c70cd838d39ca1e33809d65c423ea",
+    "analises/e5/congelamento.json": "af4bae0fdf4b135a5d7c950ea264690903bc516f6368c347fc3dd95e1e30ba96"
+  },
+  "anual_git": {
+    "comando": [
+      "git",
+      "show",
+      "02449f9da076c7a18888ea5fc07798998323e5db:dados/processed/incidencia_anual.csv"
+    ],
+    "sha256": "a1138f64734649bf3426ab700d567aeea28c5b5833b3d62963bc517ead2b55c4"
+  },
+  "codigo_congelado_sha256": "d9de5c04e9044e7994e83fb0b47743664a39bc300d8af2de658816e1cd1da03e",
+  "parametros_sha256": "6445edbc616153504b0c3d7209b59a4ccc1708609256b51d27162bee3b55a52b",
+  "protegidos_antes": {
+    "analises/e3/SHA256SUMS": "af4b3f9216fa48e213f2fd428bfefefe71c5ac66cae04952cdd2cfaca1faa6d2",
+    "analises/e4/SHA256SUMS": "76204227e3d05981ffa43c0c2fa88bb0b5558efcbb0df8ed89aa5043977f4836",
+    "E5/SHA256SUMS": "19be57691fb5f41f61c41989010a5970557c70cd838d39ca1e33809d65c423ea"
+  },
+  "protegidos_depois": {
+    "analises/e3/SHA256SUMS": "af4b3f9216fa48e213f2fd428bfefefe71c5ac66cae04952cdd2cfaca1faa6d2",
+    "analises/e4/SHA256SUMS": "76204227e3d05981ffa43c0c2fa88bb0b5558efcbb0df8ed89aa5043977f4836",
+    "E5/SHA256SUMS": "19be57691fb5f41f61c41989010a5970557c70cd838d39ca1e33809d65c423ea"
+  },
+  "mudancas_externas": [],
+  "saidas_sha256": {
+    "matriz.csv": "5a9b0ef024da1c7e98b7373981d8bad45a29e37aea02b6c599ff95ab1f49daca",
+    "comparacoes.csv": "a9371f4cbaf2b992b920561bd7bf986ab339fb2df89f71accd4f3f97395d6d7a",
+    "conclusoes.csv": "1a73ac2e02f2ba657ebda2d251349dd83366f18894eb0729589e25ac2cd7420d",
+    "conclusoes_efeitos.csv": "f59a54869a0f092ef83d68d60668c96d0161956c6d0f0d900580eb808477f2ba",
+    "efeitos.csv": "2aec6a795eeda7fca5cf09ac2aa74d5bea6f45063ffc71f81d7b8a7e834112b3",
+    "cobertura.csv": "35e85695d159d43740aec4fc6a9c84e7d91236dd381fdf05a053d42f60fd7a1c",
+    "exclusao_uf.csv": "a6176e11fea304f8ce50a4a72588dd205d11aa62201a8994dcdd6fb908768368",
+    "apoio_uf.csv": "5bbb2785f2cfce4a79a081be764f5964e56028e5baf5002d52e59c1b9802183d",
+    "resumo_ufs.csv": "9a85d4969cee31ff03f18a769faa866684b6cc0003a2a8611001ecc71c584fb0",
+    "h1_qq.svg": "523659c4f69f2de4e6768377118bf6e31e1ac9b996c6080a8608eba5837d915d",
+    "diagnostico.json": "7df4fae46cf3f9ae64bc98fb1e83fb77096c69e83b92808fb20d02833fc09e91",
+    "cenarios/0.csv": "ba32a20b7a48ff99fb61553038efd46b2afe4b1b8ca658138af006e9dd93187a",
+    "cenarios/1.csv": "de6d854a0d1a35bfcad116dcb0b339f164b0fdc1cc51ea9b546540db66d7121c",
+    "cenarios/2.csv": "35c81b81f4ba665c1d6be31f628f0b57a9d4cf7255cca55ba03b50bf708553bf",
+    "cenarios/3.csv": "308422a5ef8fbc7fba47964d5808af75efa8da364689299fb1e17c5503b3acee",
+    "cenarios/4.csv": "8ce17d90e9042442d4a67f810a91b9d256d6ae51a1e8208293b6b965d2bcf544",
+    "cenarios/6.csv": "91fa444ae6c34b47e838cedd91020a3f0fc1f4cddbc47b6796e79f5475eba2ad"
+  }
+}

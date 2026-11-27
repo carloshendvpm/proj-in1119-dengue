@@ -1,0 +1,60 @@
+hipotese,estrato,grupo,n,baixa,alta,elegivel,motivo
+H3,regiao,Centro-Oeste,25,0,23,0,menos de 5 em baixa ou alta
+H3,regiao,Nordeste,64,12,33,1,
+H3,regiao,Norte,26,7,6,1,
+H3,regiao,Sudeste,149,23,84,1,
+H3,regiao,Sul,55,41,11,1,
+H3,uf,AC,1,0,1,0,menos de 3 em baixa ou alta
+H3,uf,AL,2,0,2,0,menos de 3 em baixa ou alta
+H3,uf,AM,3,1,0,0,menos de 3 em baixa ou alta
+H3,uf,AP,2,0,0,0,menos de 3 em baixa ou alta
+H3,uf,BA,18,1,10,0,menos de 3 em baixa ou alta
+H3,uf,CE,8,0,7,0,menos de 3 em baixa ou alta
+H3,uf,DF,1,0,1,0,menos de 3 em baixa ou alta
+H3,uf,ES,9,0,9,0,menos de 3 em baixa ou alta
+H3,uf,GO,15,0,15,0,menos de 3 em baixa ou alta
+H3,uf,MA,10,7,0,0,menos de 3 em baixa ou alta
+H3,uf,MG,34,3,25,1,
+H3,uf,MS,3,0,3,0,menos de 3 em baixa ou alta
+H3,uf,MT,6,0,4,0,menos de 3 em baixa ou alta
+H3,uf,PA,15,6,3,1,
+H3,uf,PB,4,1,1,0,menos de 3 em baixa ou alta
+H3,uf,PE,12,0,9,0,menos de 3 em baixa ou alta
+H3,uf,PI,2,0,1,0,menos de 3 em baixa ou alta
+H3,uf,PR,22,11,10,1,
+H3,uf,RJ,28,8,7,1,
+H3,uf,RN,4,1,2,0,menos de 3 em baixa ou alta
+H3,uf,RO,2,0,0,0,menos de 3 em baixa ou alta
+H3,uf,RR,1,0,0,0,menos de 3 em baixa ou alta
+H3,uf,RS,19,19,0,0,menos de 3 em baixa ou alta
+H3,uf,SC,14,11,1,0,menos de 3 em baixa ou alta
+H3,uf,SE,4,2,1,0,menos de 3 em baixa ou alta
+H3,uf,SP,78,12,43,1,
+H3,uf,TO,2,0,2,0,menos de 3 em baixa ou alta
+H4,uf,AC,1,,,0,n abaixo do mínimo; população sem variância; excesso sem variância
+H4,uf,AL,2,,,0,n abaixo do mínimo
+H4,uf,AM,3,,,0,n abaixo do mínimo
+H4,uf,AP,2,,,0,n abaixo do mínimo
+H4,uf,BA,18,,,1,
+H4,uf,CE,8,,,1,
+H4,uf,DF,1,,,0,n abaixo do mínimo; população sem variância; excesso sem variância
+H4,uf,ES,9,,,1,
+H4,uf,GO,15,,,1,
+H4,uf,MA,10,,,1,
+H4,uf,MG,34,,,1,
+H4,uf,MS,3,,,0,n abaixo do mínimo
+H4,uf,MT,6,,,1,
+H4,uf,PA,15,,,1,
+H4,uf,PB,4,,,0,n abaixo do mínimo
+H4,uf,PE,12,,,1,
+H4,uf,PI,2,,,0,n abaixo do mínimo
+H4,uf,PR,22,,,1,
+H4,uf,RJ,28,,,1,
+H4,uf,RN,4,,,0,n abaixo do mínimo
+H4,uf,RO,2,,,0,n abaixo do mínimo
+H4,uf,RR,1,,,0,n abaixo do mínimo; população sem variância; excesso sem variância
+H4,uf,RS,19,,,1,
+H4,uf,SC,14,,,1,
+H4,uf,SE,4,,,0,n abaixo do mínimo
+H4,uf,SP,78,,,1,
+H4,uf,TO,2,,,0,n abaixo do mínimo

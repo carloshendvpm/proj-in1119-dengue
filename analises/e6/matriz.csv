@@ -1,0 +1,31 @@
+hipotese,cenario,rotulo,id_efeito_primario,efeito_base,efeito_cenario,curtose_H1,n,G,G_min_componente,IC95_inf,IC95_sup,IC_status,rep_validas,comparacao,delta_para_classificar,margem,classificacao,motivo
+H1,0,Ridge · E5,H1_assimetria,-0.012539838142712386,-0.012539838142712386,-0.18659841283446466,319,27,27,-0.17875634998504936,0.176181717786547,calculado,4999,,,,base,
+H1,1,Mediana histórica,H1_assimetria,-0.012539838142712386,0.5163617940339756,-0.08723529188644621,319,27,27,0.26275908007756976,0.8483092476444096,calculado,4999,,,,diagnóstica,
+H1,2,Gradient boosting,H1_assimetria,-0.012539838142712386,-0.18171817806703186,-0.019995880885028766,319,27,27,-0.3355720251663412,0.029957375760429353,calculado,4999,,,,diagnóstica,
+H1,3,Ridge / erro típico,H1_assimetria,-0.012539838142712386,3.405970019477982,16.903522460381623,319,27,27,2.3000112177813783,4.623479641175004,calculado,4999,,,,diagnóstica,
+H1,4,Tercis históricos,H1_assimetria,-0.012539838142712386,,,,,,,,,,,,,não aplicável,
+H1,6,Segundo maior ano,H1_assimetria,-0.012539838142712386,,,,,,,,,,,,,não aplicável,
+H2,0,Ridge · E5,H2_epsilon2,0.29822118514009627,0.29822118514009627,,319,27,3,0.19486906527409972,0.48339516871907084,discretizado (G <10),4999,,,,base,
+H2,1,Mediana histórica,H2_epsilon2,0.29822118514009627,0.5058715963397257,,319,27,3,0.3829341785825558,0.6597406248527804,discretizado (G <10),4999,integral,0.2076504111996294,0.1,sensível,H2_epsilon2: diferença acima da margem | H2_delta_Sul__demais: diferença acima da margem
+H2,2,Gradient boosting,H2_epsilon2,0.29822118514009627,0.36066666627861604,,319,27,3,0.2733111689751789,0.4898808195014559,discretizado (G <10),4999,integral,0.062445481138519776,0.1,sensível,H2_delta_Sul__demais: diferença acima da margem
+H2,3,Ridge / erro típico,H2_epsilon2,0.29822118514009627,0.11965236187811466,,319,27,3,0.06878941065940503,0.24376148816123552,discretizado (G <10),4999,integral,-0.1785688232619816,0.1,sensível,H2_epsilon2: mudança de classe/faixa; diferença acima da margem | H2_delta_Sul__demais: diferença acima da margem
+H2,4,Tercis históricos,H2_epsilon2,0.29822118514009627,,,,,,,,,,,,,não aplicável,
+H2,6,Segundo maior ano,H2_epsilon2,0.29822118514009627,,,,,,,,,,,,,não aplicável,
+H3,0,Ridge · E5,H3_delta_V,0.5542338098378627,0.5542338098378627,,217,20,2,,,G mínimo <3; réplicas válidas <95%,4233,,,,base,
+H3,1,Mediana histórica,H3_delta_V,0.5542338098378627,0.6616108080020784,,217,20,2,,,G mínimo <3; réplicas válidas <95%,4233,integral,0.10737699816421564,0.1,sensível,H3_delta_V: diferença acima da margem
+H3,2,Gradient boosting,H3_delta_V,0.5542338098378627,0.41070099554900796,,217,20,2,,,G mínimo <3; réplicas válidas <95%,4233,integral,-0.14353281428885478,0.1,sensível,H3_delta_V: diferença acima da margem
+H3,3,Ridge / erro típico,H3_delta_V,0.5542338098378627,0.34268972389003566,,217,20,2,,,G mínimo <3; réplicas válidas <95%,4233,integral,-0.2115440859478271,0.1,sensível,H3_delta_V: diferença acima da margem
+H3,4,Tercis históricos,H3_delta_V,0.5542338098378627,0.5471447447320305,,182,16,1,,,G mínimo <3; réplicas válidas <95%,3525,regiões comuns: Nordeste|Sudeste|Sul,0.01886936211151613,0.1,estável no conjunto avaliado,
+H3,6,Segundo maior ano,H3_delta_V,0.5542338098378627,,,,,,,,,,,,,não aplicável,
+H4,0,Ridge · E5,H4_rho,-0.010631137494005625,-0.010631137494005625,,319,27,27,-0.11126935773474005,0.0631173631763088,calculado,4999,,,,base,
+H4,1,Mediana histórica,H4_rho,-0.010631137494005625,-0.06125569856935195,,319,27,27,-0.1481365266785957,0.0024869321026227925,calculado,4999,integral,-0.050624561075346325,0.1,sensível,H4_rho: mudança de classe/faixa
+H4,2,Gradient boosting,H4_rho,-0.010631137494005625,-0.023730927253775097,,319,27,27,-0.14495938864456864,0.06829842254948362,calculado,4999,integral,-0.013099789759769472,0.1,estável no conjunto avaliado,
+H4,3,Ridge / erro típico,H4_rho,-0.010631137494005625,0.08939826046517942,,319,27,27,-0.014331289576482175,0.15723480820465024,calculado,4999,integral,0.10002939795918504,0.1,sensível,H4_rho: mudança de classe/faixa; diferença acima da margem
+H4,4,Tercis históricos,H4_rho,-0.010631137494005625,,,,,,,,,,,,,não aplicável,
+H4,6,Segundo maior ano,H4_rho,-0.010631137494005625,,,,,,,,,,,,,não aplicável,
+H5,0,Ridge · E5,H5_V,0.43762450569892064,0.43762450569892064,,319,27,3,0.35192659536638393,0.5598212531098999,discretizado (G <10),4999,,,,base,
+H5,1,Mediana histórica,H5_V,0.43762450569892064,,,,,,,,,,,,,não aplicável,
+H5,2,Gradient boosting,H5_V,0.43762450569892064,,,,,,,,,,,,,não aplicável,
+H5,3,Ridge / erro típico,H5_V,0.43762450569892064,,,,,,,,,,,,,não aplicável,
+H5,4,Tercis históricos,H5_V,0.43762450569892064,,,,,,,,,,,,,não aplicável,
+H5,6,Segundo maior ano,H5_V,0.43762450569892064,0.5322478711056128,,319,27,3,0.4515613881215086,0.6746053125079157,discretizado (G <10),4999,integral,0.09462336540669214,0.1,estável no conjunto avaliado,

@@ -1,0 +1,41 @@
+{
+  "parametros_sha256": "af4bae0fdf4b135a5d7c950ea264690903bc516f6368c347fc3dd95e1e30ba96",
+  "freeze_codigo_sha256": "38df61e7fa8743ce7297a4b57ab02178787c9a4fde0bef4a447795315c5c9769",
+  "insumos": {
+    "analises/e4/tabela_2024.csv": "15a343c9debecc402095aef7a9b14e3130d40a330a9b88579011c98efe618cd5",
+    "analises/e4/SHA256SUMS": "76204227e3d05981ffa43c0c2fa88bb0b5558efcbb0df8ed89aa5043977f4836",
+    "analises/e3/requirements.lock": "695d03d0c52b57471d78fec0264d2f7df1fc33649fa59c563f8d54ff5269ded0"
+  },
+  "revisao": "02449f9da076c7a18888ea5fc07798998323e5db",
+  "python": "3.12.16",
+  "dependencias": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "runtime": [],
+  "estado_antes": {
+    "analises/e3/SHA256SUMS": "af4b3f9216fa48e213f2fd428bfefefe71c5ac66cae04952cdd2cfaca1faa6d2",
+    "analises/e4/SHA256SUMS": "76204227e3d05981ffa43c0c2fa88bb0b5558efcbb0df8ed89aa5043977f4836"
+  },
+  "estado_depois": {
+    "analises/e3/SHA256SUMS": "af4b3f9216fa48e213f2fd428bfefefe71c5ac66cae04952cdd2cfaca1faa6d2",
+    "analises/e4/SHA256SUMS": "76204227e3d05981ffa43c0c2fa88bb0b5558efcbb0df8ed89aa5043977f4836"
+  },
+  "mudancas_externas": [],
+  "saidas_sha256": {
+    "resultados.csv": "ecaccbd4985d677c451e95e673a7be354c52b9df9a2b542803adbe2d9b4e81f9",
+    "grupos.csv": "40ffaf9656aa71ee9191eb9cfb693a359ad78bab2eb9284553bc7026f04adac9",
+    "estratos.csv": "db88eb0708dfbf7292902d5e9bd3a1de60790d9de82f52f80b754722ac2b2774",
+    "diagnosticos_uf.csv": "8076325302616382c4bbd6f510a2a12e27b0c18ceae0ddf02168f41ccafd1913",
+    "ufs.csv": "953ff35cda15b227148d9302bbc047d72a7559f3c7074a070888d7224e71245b",
+    "h4_intra_uf.csv": "95bc89a4a8a477b801dde138af6084b02790f799e85e51d913b7c81de3242eb7",
+    "exclusao_uf.csv": "d02a2f05f6afc55590f1fab6050a4e722b7085cee98b2849708a53cd3178a964",
+    "amplitude_exclusao_uf.csv": "dc3f294f2c670a70274984c0c3fd36ba318a331a3d15a1d664fc0c90b9542e69",
+    "h5_permutacao.json": "27bf369143ba032ba64cbe39ddd8055d8e033e8671153cab3011e5ecf0d66a1d",
+    "diagnosticos.svg": "699456b5c1f7d07f1f31ce243c64fd2eb2d4fb1da4573e75eba9a45edaabb533",
+    "pressupostos.svg": "3d5daa6fc8423c80df4fa8982f30cfbc38629e44b1d7def6ff8f55fa078bf5f4"
+  }
+}

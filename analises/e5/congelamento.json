@@ -1,0 +1,93 @@
+{
+  "revisao": "02449f9da076c7a18888ea5fc07798998323e5db",
+  "e4": "e4-2a8d369c3d50668b",
+  "modelo": "ridge",
+  "ano": 2024,
+  "n": 319,
+  "ufs": 27,
+  "regioes": [
+    "Centro-Oeste",
+    "Nordeste",
+    "Norte",
+    "Sudeste",
+    "Sul"
+  ],
+  "entradas_sha256": {
+    "analises/e4/tabela_2024.csv": "15a343c9debecc402095aef7a9b14e3130d40a330a9b88579011c98efe618cd5",
+    "analises/e4/SHA256SUMS": "76204227e3d05981ffa43c0c2fa88bb0b5558efcbb0df8ed89aa5043977f4836",
+    "analises/e3/requirements.lock": "695d03d0c52b57471d78fec0264d2f7df1fc33649fa59c563f8d54ff5269ded0"
+  },
+  "bootstrap": {
+    "B": 4999,
+    "q": [
+      0.025,
+      0.975
+    ],
+    "validas_min": 0.95,
+    "ufa_min": 3,
+    "alerta_G_menor_que": 10,
+    "fluxo": 1
+  },
+  "permutacao_H5": {
+    "B": 5000,
+    "min_esperado": 5,
+    "fluxo": 2
+  },
+  "semente": 221119,
+  "cenario": 0,
+  "alpha_referencia": 0.05,
+  "minimos": {
+    "H2": 5,
+    "H3_lado_regiao": 5,
+    "H3_regioes": 2,
+    "H3_lado_uf": 3,
+    "H3_ufs": 3,
+    "H4_regiao": 10,
+    "H4_uf": 5,
+    "H4_ufs": 3,
+    "H5": 5
+  },
+  "efeitos": {
+    "H2": "H/(N-1)",
+    "H3": "delta_V com pesos 1/(n_r+1)",
+    "H4_intra_UF": "postos médios, z-score ddof=0 por UF; Pearson concatenado",
+    "H5": "V de Cramér"
+  },
+  "holm": {
+    "P": 4,
+    "S2": 10,
+    "S3r": 5,
+    "S3m": 2,
+    "S4r": 5
+  },
+  "convencao_S3m": "incluída pela aprovação das famílias propostas; complementos exploratórios",
+  "e6_reservado": {
+    "ids": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "erro_tipico": "somente Ridge, mediana de |erro| nos cinco anos, piso de 0.10 log",
+    "fora": [
+      5,
+      7,
+      8,
+      9
+    ],
+    "zona_padronizado_H2_UF": "comparar apenas direção, sem transportar ±0.10 log",
+    "margens": {
+      "zona_delta_rho": 0.05,
+      "margem_delta_rho": 0.1,
+      "zona_pp": 5,
+      "margem_pp": 10,
+      "bandas_omnibus": [
+        0.05,
+        0.15
+      ],
+      "margem_omnibus": 0.1,
+      "zona_H2_UF_log": 0.1
+    }
+  }
+}

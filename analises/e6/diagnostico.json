@@ -1,0 +1,95 @@
+{
+  "tercis": [
+    142.587720434,
+    520.720304744
+  ],
+  "piso_log": 0.1,
+  "municipios_no_piso": 1,
+  "cadastros_mudaram_tercis": 73,
+  "contagem_recorde_0": 202,
+  "contagem_segundo_maior": 238,
+  "regioes_estratos_h3": {
+    "0": [
+      "Nordeste",
+      "Norte",
+      "Sudeste",
+      "Sul"
+    ],
+    "1": [
+      "Nordeste",
+      "Norte",
+      "Sudeste",
+      "Sul"
+    ],
+    "2": [
+      "Nordeste",
+      "Norte",
+      "Sudeste",
+      "Sul"
+    ],
+    "3": [
+      "Nordeste",
+      "Norte",
+      "Sudeste",
+      "Sul"
+    ],
+    "4": [
+      "Nordeste",
+      "Sudeste",
+      "Sul"
+    ],
+    "6": [
+      "Nordeste",
+      "Norte",
+      "Sudeste",
+      "Sul"
+    ]
+  },
+  "regioes_comuns_0_4": [
+    "Nordeste",
+    "Sudeste",
+    "Sul"
+  ],
+  "replicas_pequenas_CO": {
+    "0": {
+      "n_CO_menor_5": 28,
+      "H2_validas_n_CO_menor_5": 28,
+      "H4_CO_indefinidas_n_CO_menor_5": 28
+    },
+    "1": {
+      "n_CO_menor_5": 28,
+      "H2_validas_n_CO_menor_5": 28,
+      "H4_CO_indefinidas_n_CO_menor_5": 28
+    },
+    "2": {
+      "n_CO_menor_5": 28,
+      "H2_validas_n_CO_menor_5": 28,
+      "H4_CO_indefinidas_n_CO_menor_5": 28
+    },
+    "3": {
+      "n_CO_menor_5": 28,
+      "H2_validas_n_CO_menor_5": 28,
+      "H4_CO_indefinidas_n_CO_menor_5": 28
+    },
+    "4": {
+      "n_CO_menor_5": 28,
+      "H2_validas_n_CO_menor_5": null,
+      "H4_CO_indefinidas_n_CO_menor_5": null
+    },
+    "6": {
+      "n_CO_menor_5": 28,
+      "H2_validas_n_CO_menor_5": null,
+      "H4_CO_indefinidas_n_CO_menor_5": null
+    },
+    "0_comum": {
+      "n_CO_menor_5": 28,
+      "H2_validas_n_CO_menor_5": null,
+      "H4_CO_indefinidas_n_CO_menor_5": null
+    },
+    "4_comum": {
+      "n_CO_menor_5": 28,
+      "H2_validas_n_CO_menor_5": null,
+      "H4_CO_indefinidas_n_CO_menor_5": null
+    }
+  }
+}
