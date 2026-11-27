@@ -6,7 +6,7 @@ import pytest
 
 from analise_dengue import (
     ANOS, agregar_anual, caracteristicas_historicas, classificar_transmissao, incidencia,
-    inicio_semana, ler_infodengue, remover_duplicatas, semanas_no_ano, validar_semanas,
+    inicio_semana, ler_infodengue, quedas_suspeitas, remover_duplicatas, semanas_no_ano, validar_semanas,
     variaveis_climaticas,
 )
 
@@ -79,8 +79,32 @@ def test_historico_e_recorde(anual, municipios):
     empate.loc[empate.ano_epi == 2024, "incidencia_anual"] = 140
     assert not caracteristicas_historicas(empate, municipios).recorde_2024.iloc[0]
 
-    lacuna = caracteristicas_historicas(anual[anual.ano_epi != 2010], municipios).iloc[0]
+    # 13 dos 14 anos ainda valem; com 12, os resumos e o recorde ficam ausentes.
+    um_ano = caracteristicas_historicas(anual[anual.ano_epi != 2010], municipios).iloc[0]
+    assert um_ano.inc_hist_mediana == 80 and um_ano.recorde_2024
+    lacuna = caracteristicas_historicas(anual[~anual.ano_epi.isin([2010, 2011])], municipios).iloc[0]
     assert pd.isna(lacuna.inc_hist_mediana) and pd.isna(lacuna.recorde_2024)
+
+
+def test_lacuna_da_fonte(semanal, municipios):
+    es = municipios.assign(uf="ES")
+    anual = agregar_anual(semanal, es)
+    ano_2021 = anual[anual.ano_epi == 2021].iloc[0]
+    assert ano_2021.lacuna_fonte and not ano_2021.ano_completo
+    assert ano_2021.casos_observados == 520 and pd.isna(ano_2021.casos_anuais)
+    assert not anual[anual.ano_epi != 2021].lacuna_fonte.any()
+    hist = caracteristicas_historicas(anual, es).iloc[0]
+    assert hist.n_anos_hist == 13 and hist.inc_hist_mediana == incidencia(520, 100_000)
+
+
+def test_quedas_suspeitas():
+    casos = {2019: 1000, 2020: 2000, 2021: 40, 2022: 900, 2023: 50, 2024: 60}
+    anual = pd.DataFrame({"codigo_ibge": "3205309", "municipio": "Vitória", "uf": "ES", "regiao": "Sudeste",
+                          "ano_epi": list(casos), "casos_observados": list(casos.values()), "lacuna_fonte": False})
+    quedas = quedas_suspeitas(anual)
+    # 2021 tem 40 < 5% de 900; 2023 não conta porque o vizinho 2024 tem menos de 100.
+    assert quedas.ano_epi.tolist() == [2021]
+    assert (quedas.casos_ano_anterior.item(), quedas.casos_ano_seguinte.item()) == (2000, 900)
 
 
 def test_cobertura_climatica(semanal, municipios):
@@ -104,9 +128,10 @@ def test_notebook_reproduz_os_csvs(execucao):
     bruto = pd.concat(pd.read_csv(arquivo, usecols=["SE", "casos"]).assign(codigo_ibge=arquivo.stem)
                       for arquivo in (RAIZ / "dados/infodengue").glob("*.csv"))
     casos_por_ano = bruto.groupby(["codigo_ibge", bruto.SE // 100]).casos.sum()
-    anual = ns["anual"].set_index(["codigo_ibge", "ano_epi"]).casos_anuais
+    anual = ns["anual"].set_index(["codigo_ibge", "ano_epi"])
     assert ns["semanal"].codigo_ibge.nunique() == 319
-    assert anual.sort_index().tolist() == casos_por_ano.sort_index().tolist()
+    assert anual.casos_observados.sort_index().tolist() == casos_por_ano.sort_index().tolist()
+    assert anual.casos_anuais.isna().sum() == anual.lacuna_fonte.sum() == 9  # ES 2021
     for arquivo in (RAIZ / "dados/processed").glob("*.csv"):
         assert (pasta / "dados/processed" / arquivo.name).read_bytes() == arquivo.read_bytes()
-    assert len(list((pasta / "resultados/figuras").glob("*.png"))) == 11
+    assert len(list((pasta / "resultados/figuras").glob("*.png"))) == 12

@@ -1,0 +1,16 @@
+regiao,nivel_transmissao,municipios,mediana
+Centro-Oeste,baixa,0,
+Centro-Oeste,media,2,0.0377245508982
+Centro-Oeste,alta,23,0.022754491018
+Nordeste,baixa,12,0.489221556886
+Nordeste,media,19,0.245508982036
+Nordeste,alta,33,0.0335329341317
+Norte,baixa,7,0.407185628743
+Norte,media,13,0.120958083832
+Norte,alta,6,0.022754491018
+Sudeste,baixa,23,0.316167664671
+Sudeste,media,42,0.126347305389
+Sudeste,alta,84,0.0329341317365
+Sul,baixa,41,0.567664670659
+Sul,media,3,0.149700598802
+Sul,alta,11,0.0215568862275

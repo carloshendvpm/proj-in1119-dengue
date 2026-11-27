@@ -18,8 +18,18 @@ python -m pip install -r requirements.txt
 python -m jupyterlab analise_dengue.ipynb
 ```
 
+No Windows (PowerShell):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1   # se bloquear: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+python -m pip install -r requirements.txt
+python -m jupyterlab analise_dengue.ipynb
+```
+
 No VS Code, abra o notebook e selecione o Python da `.venv`. Execute as células em ordem: os CSVs
-preparados vão para `dados/processed/` e as figuras e tabelas para `resultados/`.
+preparados vão para `dados/processed/` e as figuras e tabelas para `resultados/`. A segunda célula
+imprime o Python e as versões das bibliotecas; se o caminho não for o da `.venv`, troque o kernel.
 
 ## Dados
 

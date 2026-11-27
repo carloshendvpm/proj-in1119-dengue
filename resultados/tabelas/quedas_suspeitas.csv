@@ -1,0 +1,18 @@
+codigo_ibge,ano_epi,casos_ano_anterior,casos_ano_seguinte,municipio,uf,regiao,casos_observados,lacuna_fonte
+3169901,2014,2655,2894,Ubá,MG,Sudeste,107,False
+3300209,2014,2544,558,Araruama,RJ,Sudeste,25,False
+2613701,2017,1391,283,São Lourenço da Mata,PE,Nordeste,14,False
+3300456,2017,235,306,Belford Roxo,RJ,Sudeste,3,False
+2930709,2018,470,329,Simões Filho,BA,Nordeste,3,False
+5217609,2018,873,603,Planaltina,GO,Centro-Oeste,19,False
+2804805,2018,203,709,Nossa Senhora do Socorro,SE,Nordeste,10,False
+2910727,2021,840,1152,Eunápolis,BA,Nordeste,9,False
+3201209,2021,5100,289,Cachoeiro de Itapemirim,ES,Sudeste,1,True
+3201308,2021,2325,510,Cariacica,ES,Sudeste,0,True
+3201506,2021,2217,1054,Colatina,ES,Sudeste,1,True
+3202405,2021,376,364,Guarapari,ES,Sudeste,0,True
+3203205,2021,4768,3296,Linhares,ES,Sudeste,74,True
+3205002,2021,4534,1380,Serra,ES,Sudeste,8,True
+3204906,2021,949,1615,São Mateus,ES,Sudeste,2,True
+3205200,2021,3828,1898,Vila Velha,ES,Sudeste,8,True
+3205309,2021,11291,2540,Vitória,ES,Sudeste,14,True
