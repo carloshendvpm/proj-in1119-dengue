@@ -246,6 +246,10 @@ def evaluate(data, conf, weights, tests=False):
             masks[i]|masks[j],(masks[i],masks[j]),units="log")
     south = reg=="Sul"
     put("H2_delta_Sul__demais",dominance(x[south],x[~south]),parts=(south,~south))
+    if tests:  # Welch: concordância paramétrica da proposta, já que H1 não rejeitou a normalidade
+        welch=stats.f_oneway(*region_groups,equal_var=False)
+        put("H2_welch",None,parts=masks,stat=float(welch.statistic),raw=float(welch.pvalue),
+            reason="concordância paramétrica; sem tamanho de efeito")
 
     strata = tuple(weights)
     selected=np.isin(reg,strata)&(lows|highs)
@@ -255,7 +259,8 @@ def evaluate(data, conf, weights, tests=False):
         erfc(abs(z)/sqrt(2)) if tests and z is not None else None,"P",
         "regiões elegíveis abaixo do mínimo" if len(strata)<conf["minimos"]["H3_regioes"] else "")
     a,b=x[lows],x[highs]
-    mw=stats.mannwhitneyu(a,b,alternative="two-sided",method="asymptotic",use_continuity=False) if tests and len(a)*len(b) and np.ptp(np.r_[a,b])>0 else None
+    # Pré-registrado como unilateral: excesso maior onde a transmissão histórica era baixa.
+    mw=stats.mannwhitneyu(a,b,alternative="greater",method="asymptotic",use_continuity=False) if tests and len(a)*len(b) and np.ptp(np.r_[a,b])>0 else None
     put("H3_delta_global",dominance(a,b),lows|highs,(lows,highs),
         float(mw.statistic) if mw else None,float(mw.pvalue) if mw else None,"S3m")
     put("H3_Hodges_Lehmann",np.median(a[:,None]-b) if len(a)*len(b) else None,lows|highs,(lows,highs),units="log")
@@ -263,6 +268,16 @@ def evaluate(data, conf, weights, tests=False):
     ht=kw([x[g] for g in lg])
     put("H3_epsilon2_tres_niveis",ht/(len(x)-1) if ht is not None else None,parts=lg,stat=ht,
         raw=float(stats.chi2.sf(ht,2)) if tests and ht is not None else None,fam="S3m")
+    level_groups=[x[g] for g in lg]
+    dunn_levels=dunn(level_groups) if tests and ht is not None else [None]*3
+    for k,(i,j) in enumerate(combinations(range(len(LEVELS)),2)):
+        z=dunn_levels[k]
+        put(f"H3_dunn_{LEVELS[i]}__{LEVELS[j]}",dominance(level_groups[i],level_groups[j]),lg[i]|lg[j],(lg[i],lg[j]),
+            float(z) if z is not None else None,erfc(abs(z)/sqrt(2)) if z is not None else None,"S3d")
+    if tests:
+        welch=stats.f_oneway(*level_groups,equal_var=False)
+        put("H3_welch",None,parts=lg,stat=float(welch.statistic),raw=float(welch.pvalue),
+            reason="concordância paramétrica; sem tamanho de efeito")
     for r,group in zip(order,masks):
         lo,hi=group&lows,group&highs
         a,b=x[lo],x[hi]
@@ -280,6 +295,18 @@ def evaluate(data, conf, weights, tests=False):
         put(f"H4_rho_{r}",rho,group,stat=rho,raw=spearman_p(rho,n) if tests else None,fam="S4r",
             reason="n regional insuficiente" if tests and n<conf["minimos"]["H4_regiao"] else "")
 
+    temp=data.get("temp")
+    if temp is not None:  # H4, clima: só municípios com temperatura 2010–2022 suficiente
+        ok=np.isfinite(temp)
+        rho=spearman(temp[ok],x[ok])
+        put("H4_rho_temp",rho,ok,stat=rho,raw=spearman_p(rho,int(ok.sum())) if tests else None,fam="P")
+        for r,group in zip(order,masks):
+            g=group&ok
+            n=int(g.sum())
+            rho=spearman(temp[g],x[g]) if (not tests or n>=conf["minimos"]["H4_regiao"]) else None
+            put(f"H4_rho_temp_{r}",rho,g,stat=rho,raw=spearman_p(rho,n) if tests else None,fam="S4r_temp",
+                reason="n regional insuficiente" if tests and n<conf["minimos"]["H4_regiao"] else "")
+
     counts=np.array([m.sum() for m in masks])
     yes=np.array([y[m].sum() for m in masks])
     chi,expected=chi_table(counts,yes)
@@ -296,3 +323,24 @@ def evaluate(data, conf, weights, tests=False):
     put("H5_diff_pp_Sul__demais",100*(y[south].mean()-y[~south].mean()) if south.any() and (~south).any() else None,
         parts=(south,~south),units="pp")
     return output,expected
+
+
+def confirmacao_uf(cities, regions, draws, generator):
+    """Confirmação com médias por UF (proposta, 7.1): KW de H2 com p assintótico e por permutação
+    das regiões entre UFs, e Spearman de H4 (população e temperatura; UF sem clima fica de fora)."""
+    x=np.array([c["excesso_medio_log"] for c in cities])
+    reg=np.array([c["regiao"] for c in cities])
+    H=kw([x[reg==r] for r in regions])
+    extreme=0
+    for _ in range(draws):
+        shuffled=generator.permutation(reg)
+        extreme+=kw([x[shuffled==r] for r in regions])>=H-1e-12
+    rows=[dict(id="H2_kw_medias_uf",efeito=H/(len(x)-1),estatistica=H,p_referencia=float(stats.chi2.sf(H,len(regions)-1)),
+               p_permutacao=(1+int(extreme))/(draws+1),B=draws,G=len(x),unidade="ε²")]
+    for key,identifier in (("populacao_media","H4_rho_medias_uf"),("temperatura_media","H4_rho_temp_medias_uf")):
+        v=np.array([np.nan if c.get(key) is None else c[key] for c in cities],dtype=float)
+        ok=np.isfinite(v)
+        rho=spearman(v[ok],x[ok])
+        rows.append(dict(id=identifier,efeito=rho,estatistica=rho,p_referencia=spearman_p(rho,int(ok.sum())),
+                         p_permutacao=None,B=0,G=int(ok.sum()),unidade="ρ"))
+    return rows

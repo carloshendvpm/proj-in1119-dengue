@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import importlib.metadata
+import io
 import json
 import os
 import platform
@@ -13,8 +14,8 @@ from pathlib import Path
 import numpy as np
 from threadpoolctl import threadpool_info, threadpool_limits
 
-from estatistica import (LEVELS, blocks, eligible_h3, evaluate, h3_weights, h4_uf, holm, permute_h5,
-                         rng, sample_blocks, spearman, van_elteren, vectorize)
+from estatistica import (LEVELS, blocks, confirmacao_uf, eligible_h3, evaluate, h3_weights, h4_uf, holm,
+                         permute_h5, rng, sample_blocks, spearman, van_elteren, vectorize)
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -70,6 +71,12 @@ def read_input(conf):
           "pop":np.array([int(r["pop2022"]) for r in rows]),
           "excesso":np.array([float(r["excesso_log_ridge"]) for r in rows]),
           "recorde":np.array([int(r["recorde_2024"]) for r in rows])}
+    # Temperatura 2010–2022 da Parte 1, lida na revisão congelada (ausente onde o clima é insuficiente).
+    raw=subprocess.run(conf["clima_git"]["comando"],cwd=ROOT,capture_output=True,check=True).stdout
+    require(hashlib.sha256(raw).hexdigest()==conf["clima_git"]["sha256"],"Clima da Parte 1 divergente")
+    climate={r["codigo_ibge"]:(float(r["temp_hist"]) if r["clima_suficiente"]=="True" else np.nan)
+             for r in csv.DictReader(io.StringIO(raw.decode("utf-8")))}
+    data["temp"]=np.array([climate[c] for c in codes])
     hist=[float(r["mediana_hist_inc"]) for r in rows]
     require(list(data["nivel"])==["baixa" if h<100 else "media" if h<300 else "alta" for h in hist],
             "D02 divergente")
@@ -123,9 +130,12 @@ def uf_support(data,conf):
     cities = []
     for state in sorted(set(uf)):
         m=uf==state
+        temp=data["temp"][m] if "temp" in data else np.array([])
+        temp=temp[np.isfinite(temp)]
         cities.append({"uf":state,"regiao":reg[m][0],"n":int(m.sum()),
                        "excesso_medio_log":float(x[m].mean()),"recorde_proporcao":float(y[m].mean()),
-                       "populacao_media":float(p[m].mean()),"participacao_municipios":float(m.mean())})
+                       "populacao_media":float(p[m].mean()),"participacao_municipios":float(m.mean()),
+                       "temperatura_media":float(temp.mean()) if len(temp) else None})
     strata=eligible_h3(data,conf,"uf")
     eligible={u:1/(a+b+1) for u,(a,b) in strata.items() if min(a,b)>=conf["minimos"]["H3_lado_uf"]}
     groups=[(x[(uf==u)&(data["nivel"]=="baixa")],x[(uf==u)&(data["nivel"]=="alta")]) for u in eligible]
@@ -136,6 +146,12 @@ def uf_support(data,conf):
             dict(id="H4_rho_intra_uf",efeito=r,n=n,G=g,unidade="ρ",motivo="" if r is not None else "UFs elegíveis insuficientes"),
             dict(id="H4_rho_medias_uf",efeito=spearman(np.array([c["populacao_media"] for c in cities]),
                  np.array([c["excesso_medio_log"] for c in cities])),n=len(x),G=len(cities),unidade="ρ",motivo="")]
+    with_temp=[c for c in cities if c["temperatura_media"] is not None]
+    result.append(dict(id="H4_rho_temp_medias_uf",
+                       efeito=spearman(np.array([c["temperatura_media"] for c in with_temp]),
+                                       np.array([c["excesso_medio_log"] for c in with_temp])) if with_temp else None,
+                       n=sum(c["n"] for c in with_temp),G=len(with_temp),unidade="ρ",
+                       motivo="" if with_temp else "sem clima"))
     for region in [*conf["regioes"],"Sul__demais"]:
         a=[c for c in cities if c["regiao"]==region]
         b=[]
@@ -198,6 +214,37 @@ def grouped_diagnostics(data,conf,h3,strata,info,expected):
     return output,exclusions
 
 
+DECISOES=(  # hipótese, efeito, teste e hipótese nula, na ordem do relatório
+    ("H1","H1_W","Shapiro–Wilk","o excesso segue distribuição normal"),
+    ("H2","H2_epsilon2","Kruskal–Wallis, 5 regiões","o excesso tem a mesma distribuição nas regiões"),
+    ("H2","H2_welch","ANOVA de Welch (concordância)","o excesso tem a mesma média nas regiões"),
+    ("H2","H2_kw_medias_uf","Kruskal–Wallis nas médias das 27 UFs (permutação)","idem, com a UF como unidade"),
+    ("H3","H3_delta_V","Van Elteren bilateral, baixa × alta dentro da região","o excesso é igual entre baixa e alta"),
+    ("H3","H3_delta_global","Mann–Whitney unilateral, baixa > alta","o excesso é igual entre baixa e alta"),
+    ("H3","H3_epsilon2_tres_niveis","Kruskal–Wallis, 3 níveis","o excesso tem a mesma distribuição nos níveis"),
+    ("H3","H3_welch","ANOVA de Welch (concordância)","o excesso tem a mesma média nos níveis"),
+    ("H4","H4_rho","Spearman, população","correlação nula com a população"),
+    ("H4","H4_rho_temp","Spearman, temperatura 2010–2022","correlação nula com a temperatura"),
+    ("H4","H4_rho_medias_uf","Spearman nas médias das UFs, população","idem, com a UF como unidade"),
+    ("H4","H4_rho_temp_medias_uf","Spearman nas médias das UFs, temperatura","idem, com a UF como unidade"),
+    ("H5","H5_V","Qui-quadrado região × recorde","a proporção de recordes é igual nas regiões"))
+
+
+def decisions(rows,support,alpha):
+    """Decisão a alfa com o p que vale para cada teste: Holm na família, permutação nas UFs, bruto nos demais."""
+    pool={**{r["id"]:r for r in support},**rows}
+    out=[]
+    for hypothesis,key,test,null in DECISOES:
+        r=pool[key]
+        p,kind=((r["p_holm"],"Holm") if r.get("p_holm") is not None else
+                (r["p_permutacao"],"permutação") if r.get("p_permutacao") is not None else (r["p_referencia"],"bruto"))
+        out.append(dict(hipotese=hypothesis,id=key,teste=test,h0=null,estatistica=r.get("estatistica"),p=p,p_tipo=kind,
+                        efeito=r.get("efeito"),ic95_inf=r.get("ic95_inf"),ic95_sup=r.get("ic95_sup"),
+                        n=r.get("n"),G=r.get("G"),
+                        decisao=None if p is None else "rejeita H0" if p<alpha else "não rejeita H0"))
+    return out
+
+
 def analysis(data,conf,out):
     weights=h3_weights(data,conf)
     rows,expected=evaluate(data,conf,weights,tests=True)
@@ -214,6 +261,13 @@ def analysis(data,conf,out):
     bootstrap(data,conf,weights,rows)
     print(f"OK bootstrap de {conf['bootstrap']['B']} réplicas por UF",flush=True)
     support,cities,info,strata=uf_support(data,conf)
+    confirmed={r["id"]:r for r in confirmacao_uf(cities,conf["regioes"],conf["permutacao_H2_uf"]["B"],
+                                                    rng(conf,conf["permutacao_H2_uf"]["fluxo"]))}
+    support.insert(0,dict(id="H2_kw_medias_uf",efeito=confirmed["H2_kw_medias_uf"]["efeito"],n=len(data["excesso"]),
+                          G=len(cities),unidade="ε²",motivo=""))
+    for row in support:  # p só para os testes de confirmação; os demais são efeitos descritivos
+        c=confirmed.get(row["id"],{})
+        row.update(estatistica=c.get("estatistica"),p_referencia=c.get("p_referencia"),p_permutacao=c.get("p_permutacao"))
     groups,exclusions=grouped_diagnostics(data,conf,weights,strata,info,expected)
     leave=[]
     for uf in sorted(set(data["uf"])):
@@ -235,7 +289,8 @@ def analysis(data,conf,out):
                                max=max(nums) if nums else None))
     outputs={"resultados.csv":list(rows.values()),"grupos.csv":groups,"estratos.csv":exclusions,
              "diagnosticos_uf.csv":support,"ufs.csv":cities,"h4_intra_uf.csv":info,
-             "exclusao_uf.csv":leave,"amplitude_exclusao_uf.csv":amplitudes}
+             "exclusao_uf.csv":leave,"amplitude_exclusao_uf.csv":amplitudes,
+             "decisoes.csv":decisions(rows,support,conf["alpha_referencia"])}
     for f,tab in outputs.items():
         csv_write(out/f,tab)
     dump(out/"h5_permutacao.json",h5)
@@ -273,7 +328,7 @@ def main():
          "insumos":conf["entradas_sha256"],"revisao":conf["revisao"],"python":platform.python_version(),
          "dependencias":versions,"runtime":libraries,"estado_antes":before,"estado_depois":after,
          "mudancas_externas":changed,"saidas_sha256":{name:sha(out/name) for name in files}})
-    for k in ("H1_W","H2_epsilon2","H3_delta_V","H4_rho","H5_V"):
+    for k in ("H1_W","H2_epsilon2","H3_delta_V","H4_rho","H4_rho_temp","H5_V"):
         print(json.dumps(rows[k],ensure_ascii=False))
     print("OK somente E5 cenário 0",flush=True)
 
